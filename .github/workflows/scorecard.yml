@@ -37,7 +37,7 @@ jobs:
 
     steps:
       - name: ⤵️ Check out code from GitHub
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v6.1.0
         with:
           persist-credentials: false
 
