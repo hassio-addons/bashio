@@ -150,7 +150,7 @@ jobs:
       - name: 🚀 Run tests with coverage
         run: bundle exec bashcov -- bats tests/
       - name: 📤 Upload coverage to Codecov
-        uses: codecov/codecov-action@v6.0.1
+        uses: codecov/codecov-action@v6.0.2
         with:
           files: ./coverage/coverage.xml
           token: ${{ secrets.CODECOV_TOKEN }}
