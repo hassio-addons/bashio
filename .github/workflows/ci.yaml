@@ -87,7 +87,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🚀 Run Prettier
-        uses: creyD/prettier_action@v4.6.0
+        uses: creyD/prettier_action@v4.7.0
         with:
           dry: true
           prettier_options: --check **/*.{json,js,md,yaml,yml}

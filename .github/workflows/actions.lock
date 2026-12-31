@@ -9,7 +9,7 @@ workflows:
         - 'actions/upload-code-coverage@v1.3.0'
         - 'bats-core/bats-action@4.0.0'
         - 'codecov/codecov-action@v6.0.2'
-        - 'creyd/prettier_action@v4.6.0'
+        - 'creyd/prettier_action@v4.7.0'
         - 'frenck/action-yamllint@v1.5.0'
         - 'ludeeus/action-shellcheck@2.0.0'
         - 'luizm/action-sh-checker@v0.10.0'
@@ -81,9 +81,9 @@ dependencies:
         repo_id: 200299178
         uses:
             - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
-    'creyd/prettier_action@v4.6.0':
-        ref: 'v4.6.0'
-        commit: 'sha1-8c18391fdc98ed0d884c6345f03975edac71b8f0'
+    'creyd/prettier_action@v4.7.0':
+        ref: 'v4.7.0'
+        commit: 'sha1-e1a57455a9970a68d6e4aa48d8310f842daa777c'
         owner_id: 15138480
         repo_id: 233008067
     'dessant/lock-threads@v6.0.2':
