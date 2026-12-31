@@ -8,7 +8,7 @@ workflows:
         - 'actions/setup-python@v6.2.0'
         - 'actions/upload-code-coverage@v1.3.0'
         - 'bats-core/bats-action@4.0.0'
-        - 'codecov/codecov-action@v6.0.1'
+        - 'codecov/codecov-action@v6.0.2'
         - 'creyd/prettier_action@v4.6.0'
         - 'frenck/action-yamllint@v1.5.0'
         - 'ludeeus/action-shellcheck@2.0.0'
@@ -74,9 +74,9 @@ dependencies:
         repo_id: 735298439
         uses:
             - 'actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb'
-    'codecov/codecov-action@v6.0.1':
-        ref: 'v6.0.1'
-        commit: 'sha1-e79a6962e0d4c0c17b229090214935d2e33f8354'
+    'codecov/codecov-action@v6.0.2':
+        ref: 'v6.0.2'
+        commit: 'sha1-fb8b3582c8e4def4969c97caa2f19720cb33a72f'
         owner_id: 8226205
         repo_id: 200299178
         uses:
