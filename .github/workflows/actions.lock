@@ -13,7 +13,7 @@ workflows:
         - 'frenck/action-yamllint@v1.5.0'
         - 'ludeeus/action-shellcheck@2.0.0'
         - 'luizm/action-sh-checker@v0.10.0'
-        - 'ruby/setup-ruby@v1.310.0'
+        - 'ruby/setup-ruby@v1.353.0'
     '.github/workflows/dependency-review.yaml':
         - 'actions/checkout@v6.1.0'
         - 'actions/dependency-review-action@v4.9.0'
@@ -131,8 +131,8 @@ dependencies:
         commit: 'sha1-a8c0645c9a394340fc4c35b945a4c5d227fd82da'
         owner_id: 58292376
         repo_id: 139022359
-    'ruby/setup-ruby@v1.310.0':
-        ref: 'v1.310.0'
-        commit: 'sha1-afeafc3d1ab54a631816aba4c914a0081c12ff2f'
+    'ruby/setup-ruby@v1.353.0':
+        ref: 'v1.353.0'
+        commit: 'sha1-34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b'
         owner_id: 210414
         repo_id: 231208785
