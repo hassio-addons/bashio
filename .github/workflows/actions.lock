@@ -16,7 +16,7 @@ workflows:
         - 'ruby/setup-ruby@v1.353.0'
     '.github/workflows/dependency-review.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/dependency-review-action@v4.9.0'
+        - 'actions/dependency-review-action@v5.0.1'
     '.github/workflows/labels.yaml':
         - 'actions/checkout@v7.0.1'
         - 'micnncim/action-label-syncer@v1.3.0'
@@ -42,9 +42,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/dependency-review-action@v4.9.0':
-        ref: 'v4.9.0'
-        commit: 'sha1-2031cfc080254a8a887f58cffee85186f0e49e48'
+    'actions/dependency-review-action@v5.0.1':
+        ref: 'v5.0.1'
+        commit: 'sha1-bbc44d14a204704ccc493733616cd1e93a0321ec'
         owner_id: 44036562
         repo_id: 476372928
     'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd':
