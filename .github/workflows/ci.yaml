@@ -101,7 +101,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🏗 Set up Python ${{ env.DEFAULT_PYTHON }}
-        uses: actions/setup-python@v6.3.0
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: ${{ env.DEFAULT_PYTHON }}
       - name: 🏗 Install codespell
@@ -118,7 +118,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 🏗 Set up Python ${{ env.DEFAULT_PYTHON }}
-        uses: actions/setup-python@v6.3.0
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: ${{ env.DEFAULT_PYTHON }}
       - name: 🏗 Install zizmor
