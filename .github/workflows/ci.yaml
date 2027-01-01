@@ -155,7 +155,7 @@ jobs:
           files: ./coverage/coverage.xml
           token: ${{ secrets.CODECOV_TOKEN }}
       - name: 📤 Upload coverage to GitHub
-        uses: actions/upload-code-coverage@v1.3.0
+        uses: actions/upload-code-coverage@v1.4.4
         with:
           file: ./coverage/coverage.xml
           language: Shell
