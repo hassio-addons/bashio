@@ -7,7 +7,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v6.3.0'
         - 'actions/upload-code-coverage@v1.4.4'
-        - 'bats-core/bats-action@4.0.0'
+        - 'bats-core/bats-action@4.1.0'
         - 'codecov/codecov-action@v6.0.2'
         - 'creyd/prettier_action@v4.7.0'
         - 'frenck/action-yamllint@v1.5.0'
@@ -32,9 +32,9 @@ workflows:
         - 'github/codeql-action@v4.39.7'
         - 'ossf/scorecard-action@v2.6.0'
 dependencies:
-    'actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb':
-        ref: 'v5.0.1'
-        commit: 'sha1-9255dc7a253b0ccc959486e2bca901246202afeb'
+    'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
+        ref: 'v6.1.0'
+        commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         owner_id: 44036562
         repo_id: 215566462
     'actions/checkout@v7.0.1':
@@ -67,13 +67,13 @@ dependencies:
         commit: 'sha1-2b21a77928be8d5168c2b9581a67f2adbebacc52'
         owner_id: 44036562
         repo_id: 1220171870
-    'bats-core/bats-action@4.0.0':
-        ref: '4.0.0'
-        commit: 'sha1-77d6fb60505b4d0d1d73e48bd035b55074bbfb43'
+    'bats-core/bats-action@4.1.0':
+        ref: '4.1.0'
+        commit: 'sha1-3566550e0f594451ac0f58fcbfdeca93aa29a45e'
         owner_id: 32112113
         repo_id: 735298439
         uses:
-            - 'actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb'
+            - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
     'codecov/codecov-action@v6.0.2':
         ref: 'v6.0.2'
         commit: 'sha1-fb8b3582c8e4def4969c97caa2f19720cb33a72f'
