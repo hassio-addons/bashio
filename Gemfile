@@ -8,4 +8,4 @@
 source "https://rubygems.org"
 
 gem "bashcov", "~> 3.3"
-gem "simplecov-cobertura", "~> 3.2"
+gem "simplecov-cobertura", "~> 4.0"
