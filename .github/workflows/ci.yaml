@@ -145,7 +145,7 @@ jobs:
       - name: 🏗 Set up Ruby
         uses: ruby/setup-ruby@v1.353.0
         with:
-          ruby-version: "3.4.13"
+          ruby-version: "4.1.0"
           bundler-cache: true
       - name: 🚀 Run tests with coverage
         run: bundle exec bashcov -- bats tests/
