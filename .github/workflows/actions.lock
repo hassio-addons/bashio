@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/ci.yaml':
         - 'actions/checkout@v6.1.0'
         - 'actions/setup-python@v6.3.0'
-        - 'actions/upload-code-coverage@v1.3.0'
+        - 'actions/upload-code-coverage@v1.4.4'
         - 'bats-core/bats-action@4.0.0'
         - 'codecov/codecov-action@v6.0.2'
         - 'creyd/prettier_action@v4.7.0'
@@ -62,9 +62,9 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'actions/upload-code-coverage@v1.3.0':
-        ref: 'v1.3.0'
-        commit: 'sha1-abb5995db9e0199b0e2bb9dbd136fce4cb1ec4d3'
+    'actions/upload-code-coverage@v1.4.4':
+        ref: 'v1.4.4'
+        commit: 'sha1-2b21a77928be8d5168c2b9581a67f2adbebacc52'
         owner_id: 44036562
         repo_id: 1220171870
     'bats-core/bats-action@4.0.0':
