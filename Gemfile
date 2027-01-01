@@ -7,5 +7,5 @@
 #
 source "https://rubygems.org"
 
-gem "bashcov", "~> 3.3"
+gem "bashcov", "~> 4.0", ">= 4.0.3"
 gem "simplecov-cobertura", "~> 3.2"
