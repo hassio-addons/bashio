@@ -430,6 +430,16 @@ get_field() {
     [ "${output}" = "http://x" ]
 }
 
+@test "app.log_format returns the log_format field" {
+    run get_field '{"slug":"alpha","log_format":"timestamp"}' bashio::app.log_format
+    [ "${output}" = "timestamp" ]
+}
+
+@test "app.log_format returns plain if the Supervisor doesn't have it" {
+    run get_field '{"slug":"alpha"}' bashio::app.log_format
+    [ "${output}" = "plain" ]
+}
+
 @test "addon.version returns the version field" {
     run get_field '{"slug":"alpha","version":"1.2.3"}' bashio::app.version
     [ "${output}" = "1.2.3" ]
