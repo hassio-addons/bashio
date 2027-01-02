@@ -23,7 +23,7 @@ workflows:
     '.github/workflows/lock.yaml':
         - 'dessant/lock-threads@v6.0.2'
     '.github/workflows/pr-labels.yaml':
-        - 'ludeeus/action-require-labels@1.1.0'
+        - 'ludeeus/action-require-labels@2.0.0'
     '.github/workflows/release-drafter.yaml':
         - 'release-drafter/release-drafter@v8.1.0'
     '.github/workflows/scorecard.yml':
@@ -101,9 +101,9 @@ dependencies:
         commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
-    'ludeeus/action-require-labels@1.1.0':
-        ref: '1.1.0'
-        commit: 'sha1-7ef0dba93830452589680da7cdea2e2c4c0f8dff'
+    'ludeeus/action-require-labels@2.0.0':
+        ref: '2.0.0'
+        commit: 'sha1-be19cd7f04c6fad46a85336f9e9cebdf961807bb'
         owner_id: 15093472
         repo_id: 660249987
     'ludeeus/action-shellcheck@2.0.0':
