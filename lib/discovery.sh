@@ -30,8 +30,8 @@ function bashio::discovery() {
             config "^${config}"
     )
 
-    bashio::api.supervisor "POST" "/discovery" "${payload}" ".uuid" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor "POST" "/discovery" "${payload}" ".uuid" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -45,7 +45,7 @@ function bashio::discovery.delete() {
     local uuid=${1}
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
-    bashio::api.supervisor "DELETE" "/discovery/${uuid}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor "DELETE" "/discovery/${uuid}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }

@@ -18,14 +18,14 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "dns.update without a version posts to the update endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::dns.update
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /dns/update" ]
 }
 
 @test "dns.update with a version sends it as a JSON options object" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::dns.update "2024.1.0"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /dns/update {"version":"2024.1.0"}' ]
@@ -50,7 +50,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "dns.reset calls the reset endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::dns.reset
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /dns/reset" ]
@@ -68,7 +68,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "dns.restart calls the restart endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::dns.restart
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /dns/restart" ]
@@ -86,7 +86,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "dns.options posts the given JSON to the options endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::dns.options '{"fallback":false}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /dns/options {"fallback":false}' ]
@@ -113,7 +113,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "dns.logs fetches the raw logs endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::dns.logs
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /dns/logs true" ]
@@ -131,7 +131,7 @@ setup() {
 
 @test "dns fetches the info endpoint and returns the raw body" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"version":"1.0","host":"172.30.32.3"}'
     }
     run bashio::dns
@@ -186,7 +186,7 @@ setup() {
 
 @test "dns serves a previously cached value without calling the API" {
     bashio::cache.set 'dns.info.cached' 'cached-value'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::dns 'dns.info.cached'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-value" ]
@@ -323,7 +323,7 @@ setup() {
 
 @test "dns.stats fetches the stats endpoint and returns the raw body" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"cpu_percent":1.5}'
     }
     run bashio::dns.stats
@@ -349,7 +349,7 @@ setup() {
 
 @test "dns.stats serves a previously cached value without calling the API" {
     bashio::cache.set 'dns.stats.cached' 'cached-stats'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::dns.stats 'dns.stats.cached'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-stats" ]

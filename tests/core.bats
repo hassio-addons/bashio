@@ -18,7 +18,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "core.start posts to the start endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::core.start
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /core/start" ]
@@ -31,7 +31,7 @@ setup() {
 }
 
 @test "core.stop posts to the stop endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::core.stop
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /core/stop" ]
@@ -44,7 +44,7 @@ setup() {
 }
 
 @test "core.restart posts to the restart endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::core.restart
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /core/restart" ]
@@ -57,7 +57,7 @@ setup() {
 }
 
 @test "core.rebuild posts to the rebuild endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::core.rebuild
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /core/rebuild" ]
@@ -70,7 +70,7 @@ setup() {
 }
 
 @test "core.check posts to the check endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::core.check
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /core/check" ]
@@ -83,7 +83,7 @@ setup() {
 }
 
 @test "core.logs fetches the logs with the raw flag" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::core.logs
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /core/logs true" ]
@@ -100,14 +100,14 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "core.update without a version posts to the update endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::core.update
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /core/update" ]
 }
 
 @test "core.update with a version sends it as a JSON options object" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::core.update "2024.1.0"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /core/update {"version":"2024.1.0"}' ]
@@ -131,7 +131,7 @@ setup() {
 
 @test "core fetches info from the correct endpoint" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"version":"2024.1.0"}'
     }
     run bashio::core
@@ -276,7 +276,7 @@ setup() {
 }
 
 @test "core.image with an argument posts options" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::core.image "ghcr.io/example/image"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /core/options {"image":"ghcr.io/example/image"}' ]
@@ -308,7 +308,7 @@ setup() {
 }
 
 @test "core.watchdog with a value posts a raw boolean option" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::core.watchdog "true"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /core/options {"watchdog":true}' ]
@@ -322,11 +322,11 @@ setup() {
 }
 
 @test "core.watchdog normalizes the value and cannot inject extra options" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     run bashio::core.watchdog 'true,"backups_exclude_database":true'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/body")" = '{"watchdog":false}' ]
-    run jq -e 'has("backups_exclude_database")' <"${BATS_TEST_TMPDIR}/body"
+    run jq -e 'has("backups_exclude_database")' < "${BATS_TEST_TMPDIR}/body"
     [ "${status}" -ne 0 ]
 }
 
@@ -336,7 +336,7 @@ setup() {
 
 @test "core.stats fetches stats from the correct endpoint" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"cpu_percent":1.5}'
     }
     run bashio::core.stats

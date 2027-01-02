@@ -25,8 +25,8 @@ function bashio::mounts() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'mounts.info' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'mounts.info' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -109,8 +109,8 @@ function bashio::mounts.options() {
     # function name, never the payload.
     bashio::log.trace "${FUNCNAME[0]}"
 
-    bashio::api.supervisor POST /mounts/options "${options}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /mounts/options "${options}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -125,8 +125,8 @@ function bashio::mount.reload() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    bashio::api.supervisor POST "/mounts/${mount}/reload" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST "/mounts/${mount}/reload" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -141,7 +141,7 @@ function bashio::mount.delete() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    bashio::api.supervisor DELETE "/mounts/${mount}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor DELETE "/mounts/${mount}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }

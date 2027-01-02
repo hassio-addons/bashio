@@ -184,15 +184,15 @@ function bashio::apps() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    if ! bashio::var.false "${cache_key}" &&
-        bashio::cache.exists "${cache_key}"; then
+    if ! bashio::var.false "${cache_key}" \
+        && bashio::cache.exists "${cache_key}"; then
         bashio::cache.get "${cache_key}"
         return "${__BASHIO_EXIT_OK}"
     fi
 
-    if bashio::var.false "${slug}" ||
-        (! bashio::var.equals "${slug}" "self" &&
-            ! bashio::cache.exists "addons.${slug}.info"); then
+    if bashio::var.false "${slug}" \
+        || (! bashio::var.equals "${slug}" "self" \
+            && ! bashio::cache.exists "addons.${slug}.info"); then
         if bashio::cache.exists "store.addons.info"; then
             info=$(bashio::cache.get "store.addons.info")
         else

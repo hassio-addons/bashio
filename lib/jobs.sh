@@ -29,8 +29,8 @@ function bashio::jobs.options() {
     # the function name, never the payload itself.
     bashio::log.trace "${FUNCNAME[0]}"
 
-    bashio::api.supervisor POST /jobs/options "${options}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /jobs/options "${options}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -62,8 +62,8 @@ function bashio::jobs() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    if ! bashio::var.false "${cache_key}" &&
-        bashio::cache.exists "${cache_key}"; then
+    if ! bashio::var.false "${cache_key}" \
+        && bashio::cache.exists "${cache_key}"; then
         bashio::cache.get "${cache_key}"
         return "${__BASHIO_EXIT_OK}"
     fi
@@ -219,7 +219,7 @@ function bashio::job.delete() {
     local uuid=${1}
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
-    bashio::api.supervisor "DELETE" "/jobs/${uuid}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor "DELETE" "/jobs/${uuid}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }

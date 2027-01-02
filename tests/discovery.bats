@@ -21,7 +21,7 @@ setup() {
     # Capture the exact argument string so method, resource, payload and filter
     # are all validated in their correct positions, not as loose substrings.
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' 'abc-uuid'
     }
     # Build the exact payload the function is expected to send, using the same
@@ -40,10 +40,10 @@ setup() {
 @test "discovery payload contains service name" {
     bashio::api.supervisor() {
         # Write the payload argument (3rd positional) to a file for inspection.
-        printf '%s' "$3" >"${BATS_TEST_TMPDIR}/payload"
+        printf '%s' "$3" > "${BATS_TEST_TMPDIR}/payload"
         printf '%s' 'test-uuid'
     }
-    bashio::discovery "myservice" '{"key":"value"}' >/dev/null
+    bashio::discovery "myservice" '{"key":"value"}' > /dev/null
     payload="$(cat "${BATS_TEST_TMPDIR}/payload")"
     [ "$(printf '%s' "${payload}" | jq -r '.service')" = "myservice" ]
 }
@@ -54,17 +54,17 @@ setup() {
     logged=""
     bashio::log.trace() { logged+=" $*"; }
     bashio::api.supervisor() { printf '%s' 'test-uuid'; }
-    bashio::discovery "mqtt" '{"username":"admin","password":"hunter2"}' >/dev/null
+    bashio::discovery "mqtt" '{"username":"admin","password":"hunter2"}' > /dev/null
     [[ "${logged}" != *"hunter2"* ]]
     [[ "${logged}" != *"admin"* ]]
 }
 
 @test "discovery payload embeds the config object" {
     bashio::api.supervisor() {
-        printf '%s' "$3" >"${BATS_TEST_TMPDIR}/payload"
+        printf '%s' "$3" > "${BATS_TEST_TMPDIR}/payload"
         printf '%s' 'test-uuid'
     }
-    bashio::discovery "myservice" '{"host":"broker.local","port":1883}' >/dev/null
+    bashio::discovery "myservice" '{"host":"broker.local","port":1883}' > /dev/null
     payload="$(cat "${BATS_TEST_TMPDIR}/payload")"
     [ "$(printf '%s' "${payload}" | jq -r '.config.host')" = "broker.local" ]
     [ "$(printf '%s' "${payload}" | jq -r '.config.port')" = "1883" ]
@@ -83,7 +83,7 @@ setup() {
     [ -f "${BATS_TEST_TMPDIR}/cache/some.key.cache" ]
 
     bashio::api.supervisor() { printf '%s' 'new-uuid'; }
-    bashio::discovery "mqtt" '{"host":"x"}' >/dev/null
+    bashio::discovery "mqtt" '{"host":"x"}' > /dev/null
     # Cache must be empty after publish, but the directory is kept.
     [ -d "${__BASHIO_CACHE_DIR}" ]
     [ -z "$(ls -A "${__BASHIO_CACHE_DIR}")" ]
@@ -98,11 +98,11 @@ setup() {
     [ -f "${__BASHIO_CACHE_DIR}/some.key.cache" ]
 
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         return 1
     }
     rc=0
-    bashio::discovery "mqtt" '{"host":"x"}' >/dev/null || rc=$?
+    bashio::discovery "mqtt" '{"host":"x"}' > /dev/null || rc=$?
     [ "${rc}" -ne 0 ]
     # The failing Supervisor call must still have been attempted.
     call="$(cat "${BATS_TEST_TMPDIR}/call")"
@@ -117,7 +117,7 @@ setup() {
 @test "discovery.delete calls DELETE /discovery/<uuid>" {
     # Capture the exact argument string so method and resource path are
     # validated in their correct positions, not as loose substrings.
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::discovery.delete "abc-def-uuid"
     [ "${status}" -eq 0 ]
     call="$(cat "${BATS_TEST_TMPDIR}/call")"
@@ -125,7 +125,7 @@ setup() {
 }
 
 @test "discovery.delete passes the uuid in the path" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"; }
     bashio::discovery.delete "some-other-uuid"
     call="$(cat "${BATS_TEST_TMPDIR}/call")"
     [[ "${call}" == *"/discovery/some-other-uuid"* ]]
@@ -135,7 +135,7 @@ setup() {
     bashio::cache.set "some.key" "some.value"
     [ -f "${BATS_TEST_TMPDIR}/cache/some.key.cache" ]
 
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call2"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call2"; }
     bashio::discovery.delete "abc-def-uuid"
     [ -d "${__BASHIO_CACHE_DIR}" ]
     [ -z "$(ls -A "${__BASHIO_CACHE_DIR}")" ]
@@ -150,7 +150,7 @@ setup() {
     [ -f "${__BASHIO_CACHE_DIR}/some.key.cache" ]
 
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         return 1
     }
     rc=0

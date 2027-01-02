@@ -23,7 +23,7 @@ setup() {
 
 @test "repositories without arguments lists all repository slugs" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '[{"slug":"core"},{"slug":"local"}]'
     }
     run bashio::repositories
@@ -83,7 +83,7 @@ setup() {
 
 @test "repositories with a slug fetches the per-repository endpoint" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"slug":"core","name":"Official"}'
     }
     run bashio::repositories "core"
@@ -172,7 +172,7 @@ setup() {
 
 @test "repository.name returns the name field" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"slug":"core","name":"Official"}'
     }
     run bashio::repository.name "core"
@@ -229,7 +229,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "repository.add posts the repository as a JSON options object" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::repository.add "https://example.com/repository"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /store/repositories {"repository":"https://example.com/repository"}' ]
@@ -247,7 +247,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "repository.delete calls the delete endpoint for the slug" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::repository.delete "core"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "DELETE /store/repositories/core" ]
@@ -265,7 +265,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "repository.repair calls the repair endpoint for the slug" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::repository.repair "core"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /store/repositories/core/repair" ]

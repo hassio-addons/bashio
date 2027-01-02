@@ -77,7 +77,7 @@ function bashio::api.supervisor() {
         fi
         # Remove the file (which may hold a secret) if the body cannot be
         # written, rather than sending a partial body or leaking it on disk.
-        if ! printf '%s' "${data}" >"${data_file}"; then
+        if ! printf '%s' "${data}" > "${data_file}"; then
             rm -f "${data_file}"
             bashio::log.error "Could not write the API request body to disk"
             return "${__BASHIO_EXIT_NOK}"
@@ -103,7 +103,7 @@ function bashio::api.supervisor() {
             -H "Content-Type: application/json" \
             "${identity_args[@]}" \
             "${data_args[@]}" \
-            "${url}" <<<"${auth_header}"
+            "${url}" <<< "${auth_header}"
     ); then
         [[ -n "${data_file}" ]] && rm -f "${data_file}"
         bashio::log.debug "${response}"

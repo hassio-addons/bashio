@@ -20,14 +20,14 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "os.update posts to the update endpoint without a version" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::os.update
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /os/update" ]
 }
 
 @test "os.update posts the version as JSON options when supplied" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::os.update "12.0"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /os/update {"version":"12.0"}' ]
@@ -61,7 +61,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "os.config_sync posts to the config sync endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::os.config_sync
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /os/config/sync" ]
@@ -79,7 +79,7 @@ setup() {
 
 @test "os fetches info from the API with the correct method and resource" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"version":"12.0"}'
     }
     run bashio::os
@@ -99,7 +99,7 @@ setup() {
 
 @test "os returns a cached value without calling the API" {
     bashio::cache.set 'my.key' 'cached-value'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::os 'my.key'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-value" ]
@@ -108,7 +108,7 @@ setup() {
 
 @test "os reuses cached os.info instead of refetching" {
     bashio::cache.set 'os.info' '{"version":"cached-version"}'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::os 'os.info.version' '.version'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-version" ]
@@ -119,7 +119,7 @@ setup() {
     bashio::api.supervisor() {
         printf '%s' '{"version":"12.0"}'
     }
-    bashio::os 'os.info.version' '.version' >/dev/null
+    bashio::os 'os.info.version' '.version' > /dev/null
     run bashio::cache.get 'os.info.version'
     [ "${status}" -eq 0 ]
     [ "${output}" = "12.0" ]
@@ -201,7 +201,7 @@ setup() {
 
 @test "os.swap calls GET /os/config/swap" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"swap_size":"1G","swappiness":60}'
     }
     run bashio::os.swap
@@ -235,7 +235,7 @@ setup() {
 }
 
 @test "os.swap.options posts the given JSON to the swap endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::os.swap.options '{"swappiness":80}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /os/config/swap {"swappiness":80}' ]
@@ -262,7 +262,7 @@ setup() {
 
 @test "os.datadisk.list calls GET /os/datadisk/list" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"devices":["sda"],"disks":[{"id":"sda"}]}'
     }
     run bashio::os.datadisk.list
@@ -279,17 +279,17 @@ setup() {
 }
 
 @test "os.datadisk.move posts the target device" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::os.datadisk.move "sda"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /os/datadisk/move {"device":"sda"}' ]
 }
 
 @test "os.datadisk.move escapes the device and cannot inject extra keys" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     run bashio::os.datadisk.move 'x","y":"z'
     [ "${status}" -eq 0 ]
-    run jq -e 'has("y")' <"${BATS_TEST_TMPDIR}/body"
+    run jq -e 'has("y")' < "${BATS_TEST_TMPDIR}/body"
     [ "${status}" -ne 0 ]
 }
 
@@ -301,7 +301,7 @@ setup() {
 }
 
 @test "os.datadisk.wipe posts to the wipe endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::os.datadisk.wipe
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /os/datadisk/wipe" ]
@@ -319,17 +319,17 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "os.boot_slot posts the requested slot" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::os.boot_slot "B"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /os/boot-slot {"boot_slot":"B"}' ]
 }
 
 @test "os.boot_slot escapes the slot and cannot inject extra keys" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     run bashio::os.boot_slot 'A","y":"z'
     [ "${status}" -eq 0 ]
-    run jq -e 'has("y")' <"${BATS_TEST_TMPDIR}/body"
+    run jq -e 'has("y")' < "${BATS_TEST_TMPDIR}/body"
     [ "${status}" -ne 0 ]
 }
 
@@ -346,7 +346,7 @@ setup() {
 
 @test "os.boards.green calls GET /os/boards/green" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"activity_led":true,"power_led":true,"system_health_led":false}'
     }
     run bashio::os.boards.green
@@ -380,7 +380,7 @@ setup() {
 }
 
 @test "os.boards.green.options posts the given JSON to the green endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::os.boards.green.options '{"power_led":false}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /os/boards/green {"power_led":false}' ]
@@ -407,7 +407,7 @@ setup() {
 
 @test "os.boards.yellow calls GET /os/boards/yellow" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"disk_led":true,"heartbeat_led":true,"power_led":true}'
     }
     run bashio::os.boards.yellow
@@ -441,7 +441,7 @@ setup() {
 }
 
 @test "os.boards.yellow.options posts the given JSON to the yellow endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::os.boards.yellow.options '{"disk_led":false}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /os/boards/yellow {"disk_led":false}' ]

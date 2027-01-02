@@ -19,7 +19,7 @@ setup() {
 
 @test "ingress.panels calls GET /ingress/panels and returns the panels object" {
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"a8a8a8a8":{"title":"Demo","enable":true}}'
     }
     run bashio::ingress.panels
@@ -45,7 +45,7 @@ setup() {
 
 @test "ingress.panels serves a previously cached value without calling the API" {
     bashio::cache.set 'ingress.panels.cached' 'cached-panels'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::ingress.panels 'ingress.panels.cached'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-panels" ]
@@ -58,7 +58,7 @@ setup() {
 
 @test "ingress.session calls POST /ingress/session with the session filter" {
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' 'abc-session-id'
     }
     run bashio::ingress.session
@@ -85,7 +85,7 @@ setup() {
 # ---------------------------------------------------------------------------
 
 @test "ingress.validate_session posts the session in a JSON body" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"; }
     expected_payload=$(bashio::var.json session "abc-session-id")
     run bashio::ingress.validate_session "abc-session-id"
     [ "${status}" -eq 0 ]
@@ -94,7 +94,7 @@ setup() {
 }
 
 @test "ingress.validate_session payload contains the session id" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/payload"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/payload"; }
     bashio::ingress.validate_session "my-session"
     payload="$(cat "${BATS_TEST_TMPDIR}/payload")"
     [ "$(printf '%s' "${payload}" | jq -r '.session')" = "my-session" ]
@@ -108,7 +108,7 @@ setup() {
 
 @test "ingress.validate_session returns failure on an invalid session" {
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         return 1
     }
     rc=0
@@ -123,6 +123,6 @@ setup() {
     logged=""
     bashio::log.trace() { logged+=" $*"; }
     bashio::api.supervisor() { return 0; }
-    bashio::ingress.validate_session "secret-session-id" >/dev/null
+    bashio::ingress.validate_session "secret-session-id" > /dev/null
     [[ "${logged}" != *"secret-session-id"* ]]
 }

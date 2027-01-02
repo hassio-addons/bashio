@@ -30,7 +30,7 @@ setup() {
 
 @test "mounts fetches the info endpoint and returns the raw object by default" {
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' "${MOUNTS_JSON}"
     }
     run bashio::mounts
@@ -46,7 +46,7 @@ setup() {
     bashio::api.supervisor() { printf '%s' "${MOUNTS_JSON}"; }
     # A bare call (default cache key + no filter) must cache the full blob under
     # mounts.info, not a filtered value, so later getters still get valid JSON.
-    bashio::mounts >/dev/null
+    bashio::mounts > /dev/null
     run bashio::cache.get 'mounts.info'
     [ "${status}" -eq 0 ]
     [ "$(printf '%s' "${output}" | jq -r '.mounts[0].name')" = "my_share" ]
@@ -67,7 +67,7 @@ setup() {
 
 @test "mounts serves a previously cached value without calling the API" {
     bashio::cache.set 'mounts.info.cached' 'cached-value'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::mounts 'mounts.info.cached'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-value" ]
@@ -114,7 +114,7 @@ setup() {
 # ---------------------------------------------------------------------------
 
 @test "mounts.create calls POST /mounts with the mount definition" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::mounts.create '{"name":"my_share","type":"cifs"}'
     [ "${status}" -eq 0 ]
     call="$(cat "${BATS_TEST_TMPDIR}/call")"
@@ -123,10 +123,10 @@ setup() {
 
 @test "mounts.create flushes the cache" {
     bashio::api.supervisor() { printf '%s' "${MOUNTS_JSON}"; }
-    bashio::mounts >/dev/null
+    bashio::mounts > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/mounts.info.cache" ]
 
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call2"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call2"; }
     bashio::mounts.create '{"name":"new"}'
     [ -d "${__BASHIO_CACHE_DIR}" ]
     [ -z "$(ls -A "${__BASHIO_CACHE_DIR}")" ]
@@ -134,11 +134,11 @@ setup() {
 
 @test "mounts.create propagates an API failure" {
     bashio::api.supervisor() { printf '%s' "${MOUNTS_JSON}"; }
-    bashio::mounts >/dev/null
+    bashio::mounts > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/mounts.info.cache" ]
 
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         return 1
     }
     run bashio::mounts.create '{"name":"x"}'
@@ -163,7 +163,7 @@ setup() {
 # ---------------------------------------------------------------------------
 
 @test "mounts.options calls POST /mounts/options with the options" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::mounts.options '{"default_backup_mount":"my_share"}'
     [ "${status}" -eq 0 ]
     call="$(cat "${BATS_TEST_TMPDIR}/call")"
@@ -172,10 +172,10 @@ setup() {
 
 @test "mounts.options flushes the cache" {
     bashio::api.supervisor() { printf '%s' "${MOUNTS_JSON}"; }
-    bashio::mounts >/dev/null
+    bashio::mounts > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/mounts.info.cache" ]
 
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call2"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call2"; }
     bashio::mounts.options '{"default_backup_mount":null}'
     [ -d "${__BASHIO_CACHE_DIR}" ]
     [ -z "$(ls -A "${__BASHIO_CACHE_DIR}")" ]
@@ -183,11 +183,11 @@ setup() {
 
 @test "mounts.options propagates an API failure" {
     bashio::api.supervisor() { printf '%s' "${MOUNTS_JSON}"; }
-    bashio::mounts >/dev/null
+    bashio::mounts > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/mounts.info.cache" ]
 
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         return 1
     }
     run bashio::mounts.options '{"default_backup_mount":"x"}'
@@ -211,7 +211,7 @@ setup() {
 # ---------------------------------------------------------------------------
 
 @test "mount.reload calls POST /mounts/<name>/reload" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::mount.reload "my_share"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /mounts/my_share/reload" ]
@@ -219,10 +219,10 @@ setup() {
 
 @test "mount.reload flushes the cache" {
     bashio::api.supervisor() { printf '%s' "${MOUNTS_JSON}"; }
-    bashio::mounts >/dev/null
+    bashio::mounts > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/mounts.info.cache" ]
 
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call2"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call2"; }
     bashio::mount.reload "my_share"
     [ -d "${__BASHIO_CACHE_DIR}" ]
     [ -z "$(ls -A "${__BASHIO_CACHE_DIR}")" ]
@@ -230,11 +230,11 @@ setup() {
 
 @test "mount.reload propagates an API failure" {
     bashio::api.supervisor() { printf '%s' "${MOUNTS_JSON}"; }
-    bashio::mounts >/dev/null
+    bashio::mounts > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/mounts.info.cache" ]
 
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         return 1
     }
     run bashio::mount.reload "my_share"
@@ -248,7 +248,7 @@ setup() {
 # ---------------------------------------------------------------------------
 
 @test "mount.delete calls DELETE /mounts/<name>" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::mount.delete "my_share"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "DELETE /mounts/my_share" ]
@@ -256,10 +256,10 @@ setup() {
 
 @test "mount.delete flushes the cache" {
     bashio::api.supervisor() { printf '%s' "${MOUNTS_JSON}"; }
-    bashio::mounts >/dev/null
+    bashio::mounts > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/mounts.info.cache" ]
 
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call2"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call2"; }
     bashio::mount.delete "my_share"
     [ -d "${__BASHIO_CACHE_DIR}" ]
     [ -z "$(ls -A "${__BASHIO_CACHE_DIR}")" ]
@@ -267,11 +267,11 @@ setup() {
 
 @test "mount.delete propagates an API failure" {
     bashio::api.supervisor() { printf '%s' "${MOUNTS_JSON}"; }
-    bashio::mounts >/dev/null
+    bashio::mounts > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/mounts.info.cache" ]
 
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         return 1
     }
     run bashio::mount.delete "my_share"

@@ -10,7 +10,7 @@
 # Unless $LOG_FD is already set to a valid fd.
 # Use a subshell so suppressing errors cannot temporarily occupy $LOG_FD.
 if ! [[ "${LOG_FD:-}" =~ ^[0-9]+$ ]] || ! (
-    exec 2>/dev/null
+    exec 2> /dev/null
     : >&"${LOG_FD:-}"
 ); then
     # Preserve the original STDOUT on a free fd (stored in $LOG_FD) so that we can
@@ -34,7 +34,7 @@ export LOG_FD
 # ------------------------------------------------------------------------------
 function bashio::log.reinitialize_output() {
     if [[ "${LOG_FD:-}" =~ ^[0-9]+$ ]] && (
-        exec 2>/dev/null
+        exec 2> /dev/null
         : >&"${LOG_FD}"
     ); then
         eval "exec ${LOG_FD}>&1"

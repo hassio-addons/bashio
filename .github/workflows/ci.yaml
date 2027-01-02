@@ -63,7 +63,7 @@ jobs:
       - name: 🚀 Run shfmt
         uses: luizm/action-sh-checker@v0.10.0
         env:
-          SHFMT_OPTS: -i 4 -ci
+          SHFMT_OPTS: -i 4 -ci -bn -sr
         with:
           sh_checker_shellcheck_disable: true
 

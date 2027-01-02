@@ -26,7 +26,7 @@ repos:
     rev: v3.13.1-1
     hooks:
       - id: shfmt
-        args: [-i, "4", -ci]
+        args: [-i, "4", -ci, -bn, -sr]
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.3
     hooks:

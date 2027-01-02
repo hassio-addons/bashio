@@ -37,7 +37,7 @@ setup() {
     # because the nc invocation differs across implementations (busybox vs
     # openbsd) and a single-shot listener would race with the connection; the
     # backlog lets the connect succeed at the kernel level without accept().
-    command -v python3 >/dev/null 2>&1 || skip "python3 not available to open a listener"
+    command -v python3 > /dev/null 2>&1 || skip "python3 not available to open a listener"
     local port=19876
     python3 -c "import socket, time
 s = socket.socket()
@@ -54,8 +54,8 @@ time.sleep(10)" &
     after="$(date +%s)"
     elapsed=$((after - before))
     # Clean up the listener regardless of test outcome.
-    kill "${listener_pid}" 2>/dev/null || true
-    wait "${listener_pid}" 2>/dev/null || true
+    kill "${listener_pid}" 2> /dev/null || true
+    wait "${listener_pid}" 2> /dev/null || true
     [ "${status}" -eq "${__BASHIO_EXIT_OK}" ]
     # The port was already open, so the call must return quickly (well under 2 s).
     [ "${elapsed}" -lt 2 ]

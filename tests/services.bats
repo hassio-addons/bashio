@@ -32,7 +32,7 @@ setup() {
 
 @test "services calls GET /services/<name>" {
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' "${SERVICE_JSON}"
     }
     run bashio::services "mqtt"
@@ -121,22 +121,22 @@ setup() {
 
 @test "services uses a cache key per service name" {
     local call_file="${BATS_TEST_TMPDIR}/calls"
-    printf '0' >"${call_file}"
+    printf '0' > "${call_file}"
     bashio::api.supervisor() {
         local count
         count=$(cat "${call_file}")
-        printf '%d' "$((count + 1))" >"${call_file}"
+        printf '%d' "$((count + 1))" > "${call_file}"
         printf '%s' "${SERVICE_JSON}"
     }
     # Call both without `run` so the cache state is shared.
-    bashio::services "mqtt" >/dev/null
-    bashio::services "mqtt" "host" >/dev/null
+    bashio::services "mqtt" > /dev/null
+    bashio::services "mqtt" "host" > /dev/null
     # Second call for the same service must be served from cache.
     [ "$(cat "${call_file}")" -eq 1 ]
 
     # A different service must not collide with the first cache entry, so it
     # triggers a fresh API call and gets its own cache file.
-    bashio::services "mysql" >/dev/null
+    bashio::services "mysql" > /dev/null
     [ "$(cat "${call_file}")" -eq 2 ]
     [ -f "${__BASHIO_CACHE_DIR}/service.info.mqtt.cache" ]
     [ -f "${__BASHIO_CACHE_DIR}/service.info.mysql.cache" ]
@@ -170,7 +170,7 @@ setup() {
 # ---------------------------------------------------------------------------
 
 @test "services.publish calls POST /services/<name> with the config" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"; }
     bashio::cache.flush_all
     run bashio::services.publish "mqtt" '{"host":"broker.local"}'
     [ "${status}" -eq 0 ]
@@ -181,10 +181,10 @@ setup() {
 @test "services.publish flushes the cache" {
     # Prime the cache first.
     bashio::api.supervisor() { printf '%s' "${SERVICE_JSON}"; }
-    bashio::services "mqtt" >/dev/null
+    bashio::services "mqtt" > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/service.info.mqtt.cache" ]
 
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call2"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call2"; }
     bashio::services.publish "mqtt" '{"host":"new"}'
     # Cache must be empty after publish, but the directory is kept.
     [ -d "${__BASHIO_CACHE_DIR}" ]
@@ -195,11 +195,11 @@ setup() {
     # The failing API call is attempted and its failure is returned to the
     # caller; the function returns before flushing, so the cache is untouched.
     bashio::api.supervisor() { printf '%s' "${SERVICE_JSON}"; }
-    bashio::services "mqtt" >/dev/null
+    bashio::services "mqtt" > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/service.info.mqtt.cache" ]
 
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         return 1
     }
     run bashio::services.publish "mqtt" '{"host":"x"}'
@@ -213,7 +213,7 @@ setup() {
 # ---------------------------------------------------------------------------
 
 @test "services.delete calls DELETE /services/<name>" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::services.delete "mqtt"
     [ "${status}" -eq 0 ]
     call="$(cat "${BATS_TEST_TMPDIR}/call")"
@@ -223,10 +223,10 @@ setup() {
 @test "services.delete flushes the cache" {
     # Prime the cache first.
     bashio::api.supervisor() { printf '%s' "${SERVICE_JSON}"; }
-    bashio::services "mqtt" >/dev/null
+    bashio::services "mqtt" > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/service.info.mqtt.cache" ]
 
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call2"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call2"; }
     bashio::services.delete "mqtt"
     # Cache must be empty after delete, but the directory is kept.
     [ -d "${__BASHIO_CACHE_DIR}" ]
@@ -237,11 +237,11 @@ setup() {
     # The failing API call is attempted and its failure is returned to the
     # caller; the function returns before flushing, so the cache is untouched.
     bashio::api.supervisor() { printf '%s' "${SERVICE_JSON}"; }
-    bashio::services "mqtt" >/dev/null
+    bashio::services "mqtt" > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/service.info.mqtt.cache" ]
 
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         return 1
     }
     run bashio::services.delete "mqtt"

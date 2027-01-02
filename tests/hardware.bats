@@ -31,7 +31,7 @@ setup() {
 @test "hardware calls GET /hardware/info" {
     local args_file="${BATS_TEST_TMPDIR}/api_args"
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${args_file}"
+        printf '%s' "$*" > "${args_file}"
         printf '%s' "${HARDWARE_JSON}"
     }
     run bashio::hardware
@@ -49,15 +49,15 @@ setup() {
 
 @test "hardware returns cached data on a second call without hitting the API" {
     local call_file="${BATS_TEST_TMPDIR}/calls"
-    printf '0' >"${call_file}"
+    printf '0' > "${call_file}"
     bashio::api.supervisor() {
         local count
         count="$(cat "${call_file}")"
-        printf '%d' "$((count + 1))" >"${call_file}"
+        printf '%d' "$((count + 1))" > "${call_file}"
         printf '%s' "${HARDWARE_JSON}"
     }
-    bashio::hardware >/dev/null
-    bashio::hardware >/dev/null
+    bashio::hardware > /dev/null
+    bashio::hardware > /dev/null
     [ "$(cat "${call_file}")" -eq 1 ]
 }
 
@@ -84,7 +84,7 @@ AUDIO_JSON='{"audio":{"input":{"a":"Mic"},"output":{"b":"Speaker"}}}'
 @test "hardware.audio calls GET /hardware/audio" {
     local args_file="${BATS_TEST_TMPDIR}/api_args"
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${args_file}"
+        printf '%s' "$*" > "${args_file}"
         printf '%s' "${AUDIO_JSON}"
     }
     run bashio::hardware.audio
@@ -102,17 +102,17 @@ AUDIO_JSON='{"audio":{"input":{"a":"Mic"},"output":{"b":"Speaker"}}}'
 
 @test "hardware.audio returns cached data on a second call without hitting the API" {
     local call_file="${BATS_TEST_TMPDIR}/calls"
-    printf '0' >"${call_file}"
+    printf '0' > "${call_file}"
     bashio::api.supervisor() {
         local count
         local next_count
         count=$(cat "${call_file}")
         next_count=$((count + 1))
-        printf '%d' "${next_count}" >"${call_file}"
+        printf '%d' "${next_count}" > "${call_file}"
         printf '%s' "${AUDIO_JSON}"
     }
-    bashio::hardware.audio >/dev/null
-    bashio::hardware.audio >/dev/null
+    bashio::hardware.audio > /dev/null
+    bashio::hardware.audio > /dev/null
     [ "$(cat "${call_file}")" -eq 1 ]
 }
 
@@ -253,17 +253,17 @@ AUDIO_JSON='{"audio":{"input":{"a":"Mic"},"output":{"b":"Speaker"}}}'
 
 @test "hardware getters cache each field independently" {
     local call_file="${BATS_TEST_TMPDIR}/calls2"
-    printf '0' >"${call_file}"
+    printf '0' > "${call_file}"
     bashio::api.supervisor() {
         local count next
         count=$(cat "${call_file}")
         next=$((count + 1))
-        printf '%d' "${next}" >"${call_file}"
+        printf '%d' "${next}" > "${call_file}"
         printf '%s' "${HARDWARE_JSON}"
     }
     # Call both getters without `run` so the cache state is shared.
-    bashio::hardware.disk >/dev/null
-    bashio::hardware.usb >/dev/null
+    bashio::hardware.disk > /dev/null
+    bashio::hardware.usb > /dev/null
     # The raw blob is fetched only once; both getters share the same base cache.
     [ "$(cat "${call_file}")" -eq 1 ]
 }
