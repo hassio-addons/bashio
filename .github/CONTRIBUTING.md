@@ -44,7 +44,7 @@ our CI.
 The following tools run on every pull request and must pass:
 
 - [ShellCheck][shellcheck]: static analysis of the shell scripts.
-- [shfmt][shfmt]: shell formatting (`-i 4 -ci`).
+- [shfmt][shfmt]: shell formatting (`-i 4 -ci -bn -sr`).
 - [Prettier][prettier]: formatting of JSON, Markdown, and YAML files.
 - [yamllint][yamllint]: linting of YAML files.
 - [codespell][codespell]: checks for common misspellings.

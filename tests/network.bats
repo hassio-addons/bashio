@@ -19,7 +19,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "network.reload calls the reload endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::network.reload
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /network/reload" ]
@@ -38,7 +38,7 @@ setup() {
 
 @test "network fetches the info endpoint and returns the raw body" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"host_internet":true}'
     }
     run bashio::network
@@ -64,7 +64,7 @@ setup() {
 
 @test "network serves a previously cached value without calling the API" {
     bashio::cache.set 'network.info.cached' 'cached-net'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::network 'network.info.cached'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-net" ]
@@ -135,7 +135,7 @@ setup() {
 
 @test "network.interface fetches the default interface info endpoint" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"interface":"eth0"}'
     }
     run bashio::network.interface
@@ -146,7 +146,7 @@ setup() {
 
 @test "network.interface fetches a named interface info endpoint" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"interface":"eth0"}'
     }
     run bashio::network.interface 'network.interface.eth0.info' 'eth0'
@@ -190,7 +190,7 @@ setup() {
 
 @test "network.interface serves a previously cached value without calling the API" {
     bashio::cache.set 'network.interface.eth0.info' 'cached-iface'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::network.interface 'network.interface.eth0.info' 'eth0'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-iface" ]
@@ -212,7 +212,7 @@ setup() {
 
 @test "network.name forwards a named interface to the API resource" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"interface":"wlan0"}'
     }
     run bashio::network.name 'wlan0'
@@ -260,7 +260,7 @@ setup() {
 }
 
 @test "network.enabled posts the enabled state as raw JSON when setting" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::network.enabled 'eth0' 'true'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /network/interface/eth0/update {"enabled":true}' ]
@@ -274,11 +274,11 @@ setup() {
 }
 
 @test "network.enabled normalizes the value and cannot inject extra options" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     run bashio::network.enabled 'eth0' 'true,"ipv4":{"method":"disabled"}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/body")" = '{"enabled":false}' ]
-    run jq -e 'has("ipv4")' <"${BATS_TEST_TMPDIR}/body"
+    run jq -e 'has("ipv4")' < "${BATS_TEST_TMPDIR}/body"
     [ "${status}" -ne 0 ]
 }
 
@@ -475,7 +475,7 @@ setup() {
 }
 
 @test "network.ipv4 posts the settings as raw JSON when setting" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::network.ipv4 'eth0' '{"method":"auto"}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /network/interface/eth0/update {"ipv4":{"method":"auto"}}' ]
@@ -508,7 +508,7 @@ setup() {
 }
 
 @test "network.ipv6 posts the settings as raw JSON when setting" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::network.ipv6 'eth0' '{"method":"auto"}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /network/interface/eth0/update {"ipv6":{"method":"auto"}}' ]

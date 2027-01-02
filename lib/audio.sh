@@ -92,8 +92,8 @@ function bashio::audio.volume() {
     fi
 
     payload=$(bashio::var.json index "^${index}" volume "^${volume}")
-    bashio::api.supervisor POST "${resource}" "${payload}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST "${resource}" "${payload}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -137,8 +137,8 @@ function bashio::audio.mute() {
     fi
 
     payload=$(bashio::var.json index "^${index}" active "${active}")
-    bashio::api.supervisor POST "${resource}" "${payload}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST "${resource}" "${payload}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -162,8 +162,8 @@ function bashio::audio.default() {
     fi
 
     payload=$(bashio::var.json name "${name}")
-    bashio::api.supervisor POST "/audio/default/${source}" "${payload}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST "/audio/default/${source}" "${payload}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -182,8 +182,8 @@ function bashio::audio.profile() {
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
     payload=$(bashio::var.json card "${card}" name "${name}")
-    bashio::api.supervisor POST /audio/profile "${payload}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /audio/profile "${payload}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -205,8 +205,8 @@ function bashio::audio() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'audio.info' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'audio.info' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -293,8 +293,8 @@ function bashio::audio.stats() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'audio.stats' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'audio.stats' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi

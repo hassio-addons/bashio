@@ -18,14 +18,14 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "cli.update without a version posts to the update endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::cli.update
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /cli/update" ]
 }
 
 @test "cli.update with a version posts it as a JSON options object" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::cli.update "2024.1.0"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /cli/update {"version":"2024.1.0"}' ]
@@ -51,7 +51,7 @@ setup() {
 
 @test "cli fetches info from the correct endpoint with raw output" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"version":"1.0","version_latest":"1.1"}'
     }
     run bashio::cli
@@ -162,7 +162,7 @@ setup() {
 
 @test "cli.stats fetches stats from the correct endpoint with raw output" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"cpu_percent":1.5}'
     }
     run bashio::cli.stats

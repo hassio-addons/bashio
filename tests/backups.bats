@@ -20,7 +20,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "backups.reload posts to the reload endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backups.reload
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /backups/reload" ]
@@ -38,7 +38,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "backups.freeze without a timeout posts no options" {
-    bashio::api.supervisor() { printf '%s\n' "$@" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s\n' "$@" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backups.freeze
     [ "${status}" -eq 0 ]
     [ "$(sed -n '1p' "${BATS_TEST_TMPDIR}/call")" = "POST" ]
@@ -47,7 +47,7 @@ setup() {
 }
 
 @test "backups.freeze with a timeout posts the timeout as JSON options" {
-    bashio::api.supervisor() { printf '%s\n' "$@" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s\n' "$@" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backups.freeze "30"
     [ "${status}" -eq 0 ]
     [ "$(sed -n '1p' "${BATS_TEST_TMPDIR}/call")" = "POST" ]
@@ -63,7 +63,7 @@ setup() {
 }
 
 @test "backups.freeze rejects a non-integer timeout without calling the API" {
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     rc=0
     bashio::backups.freeze '30,"foo":1' || rc=$?
     [ "${rc}" -ne 0 ]
@@ -71,7 +71,7 @@ setup() {
 }
 
 @test "backups.freeze accepts a zero timeout" {
-    bashio::api.supervisor() { printf '%s\n' "$@" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s\n' "$@" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backups.freeze "0"
     [ "${status}" -eq 0 ]
     [ "$(sed -n '3p' "${BATS_TEST_TMPDIR}/call")" = '{"timeout":0}' ]
@@ -79,7 +79,7 @@ setup() {
 
 @test "backups.freeze rejects a leading-zero timeout without calling the API" {
     # A leading zero (e.g. "007") would embed as invalid JSON, so reject it.
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     rc=0
     bashio::backups.freeze "007" || rc=$?
     [ "${rc}" -ne 0 ]
@@ -105,7 +105,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "backups.thaw posts to the thaw endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backups.thaw
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /backups/thaw" ]
@@ -124,7 +124,7 @@ setup() {
 
 @test "backups.days_until_stale without a value reads it from the info" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"days_until_stale":30}'
     }
     run bashio::backups.days_until_stale
@@ -134,7 +134,7 @@ setup() {
 }
 
 @test "backups.days_until_stale with a value posts it as JSON options" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backups.days_until_stale "10"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /backups/options {"days_until_stale":10}' ]
@@ -148,7 +148,7 @@ setup() {
 }
 
 @test "backups.days_until_stale rejects a non-integer value without calling the API" {
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     rc=0
     bashio::backups.days_until_stale '10,"foo":1' || rc=$?
     [ "${rc}" -ne 0 ]
@@ -156,14 +156,14 @@ setup() {
 }
 
 @test "backups.days_until_stale accepts a zero value" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backups.days_until_stale "0"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /backups/options {"days_until_stale":0}' ]
 }
 
 @test "backups.days_until_stale rejects a leading-zero value without calling the API" {
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     rc=0
     bashio::backups.days_until_stale "007" || rc=$?
     [ "${rc}" -ne 0 ]
@@ -176,7 +176,7 @@ setup() {
 
 @test "backups without a slug lists all backup slugs" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"backups":[{"slug":"aaa"},{"slug":"bbb"}]}'
     }
     run bashio::backups
@@ -188,7 +188,7 @@ setup() {
 
 @test "backups with a slug fetches that backup info and caches it" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"slug":"aaa","name":"My backup"}'
     }
     run bashio::backups "aaa" "backups.aaa.name" '.name'
@@ -201,8 +201,8 @@ setup() {
 
 @test "backups returns a cached result without calling the API" {
     mkdir -p "${__BASHIO_CACHE_DIR}"
-    printf '%s' "cached-value" >"${__BASHIO_CACHE_DIR}/some.key.cache"
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    printf '%s' "cached-value" > "${__BASHIO_CACHE_DIR}/some.key.cache"
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backups "aaa" "some.key" '.name'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-value" ]
@@ -212,8 +212,8 @@ setup() {
 @test "backups reuses the cached backup info for a slug" {
     mkdir -p "${__BASHIO_CACHE_DIR}"
     printf '%s' '{"slug":"aaa","name":"From cache"}' \
-        >"${__BASHIO_CACHE_DIR}/backups.aaa.info.cache"
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+        > "${__BASHIO_CACHE_DIR}/backups.aaa.info.cache"
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backups "aaa" false '.name'
     [ "${status}" -eq 0 ]
     [ "${output}" = "From cache" ]
@@ -254,7 +254,7 @@ setup() {
 
 @test "backup.type forwards the slug, cache key and filter" {
     bashio::api.supervisor() {
-        echo "$2" >"${BATS_TEST_TMPDIR}/resource"
+        echo "$2" > "${BATS_TEST_TMPDIR}/resource"
         printf '%s' '{"type":"full"}'
     }
     run bashio::backup.type "aaa"
@@ -410,7 +410,7 @@ setup() {
 
 @test "backup.homeassistant selects the slug from the full backup list" {
     bashio::api.supervisor() {
-        echo "$2" >"${BATS_TEST_TMPDIR}/resource"
+        echo "$2" > "${BATS_TEST_TMPDIR}/resource"
         printf '%s' '{"backups":[{"slug":"aaa","content":{"homeassistant":true}}]}'
     }
     run bashio::backup.homeassistant "aaa"
@@ -432,7 +432,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "backup.new_full posts the options to the new/full endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backup.new_full '{"name":"My backup"}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /backups/new/full {"name":"My backup"}' ]
@@ -446,7 +446,7 @@ setup() {
 }
 
 @test "backup.new_partial posts the options to the new/partial endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backup.new_partial '{"addons":["core_ssh"]}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /backups/new/partial {"addons":["core_ssh"]}' ]
@@ -464,7 +464,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "backup.delete deletes the backup by slug" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backup.delete "aaa"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "DELETE /backups/aaa" ]
@@ -482,7 +482,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "backup.restore_full posts the slug and options to the restore endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backup.restore_full "aaa" '{"password":"x"}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /backups/aaa/restore/full {"password":"x"}' ]
@@ -496,7 +496,7 @@ setup() {
 }
 
 @test "backup.restore_partial posts the slug and options to the restore endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::backup.restore_partial "aaa" '{"addons":["core_ssh"]}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /backups/aaa/restore/partial {"addons":["core_ssh"]}' ]

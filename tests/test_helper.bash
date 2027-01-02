@@ -5,7 +5,7 @@
 # ==============================================================================
 
 # Resolve the repository root based on this file's location.
-BASHIO_TEST_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." >/dev/null 2>&1 && pwd)"
+BASHIO_TEST_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." > /dev/null 2>&1 && pwd)"
 
 # shellcheck source=/dev/null
 source "${BASHIO_TEST_ROOT}/lib/bashio.sh"

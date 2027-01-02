@@ -15,8 +15,8 @@ version_from_archive() {
     local lib="${BATS_TEST_TMPDIR}/lib"
     local content
     cp -R "${BASHIO_TEST_ROOT}/lib" "${lib}"
-    content=$(<"${BASHIO_TEST_ROOT}/lib/const.sh")
-    printf '%s\n' "${content/"${VERSION_PLACEHOLDER}"/"${1}"}" >"${lib}/const.sh"
+    content=$(< "${BASHIO_TEST_ROOT}/lib/const.sh")
+    printf '%s\n' "${content/"${VERSION_PLACEHOLDER}"/"${1}"}" > "${lib}/const.sh"
     # shellcheck disable=SC2016 # expanded by the inner shell, not this one
     bash -c 'source "$1/bashio.sh"; printf "%s|%s" "${__BASHIO_VERSION}" "${__BASHIO_USER_AGENT}"' \
         _ "${lib}"
@@ -32,7 +32,7 @@ version_from_archive() {
 }
 
 @test "const.sh is marked for export-subst" {
-    if ! git -C "${BASHIO_TEST_ROOT}" rev-parse --git-dir >/dev/null 2>&1; then
+    if ! git -C "${BASHIO_TEST_ROOT}" rev-parse --git-dir > /dev/null 2>&1; then
         skip "not running from a git checkout"
     fi
     run git -C "${BASHIO_TEST_ROOT}" check-attr export-subst -- lib/const.sh

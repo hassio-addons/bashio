@@ -19,12 +19,12 @@ TEST_SUFFIX="FE5CCB19BA61C4C0873D391E987982FBBD3"
 
 setup() {
     BASHIO_TEST_LOG="${BATS_TEST_TMPDIR}/log"
-    : >"${BASHIO_TEST_LOG}"
-    bashio::log.trace() { printf '%s\n' "$*" >>"${BASHIO_TEST_LOG}"; }
-    bashio::log.debug() { printf '%s\n' "$*" >>"${BASHIO_TEST_LOG}"; }
-    bashio::log.info() { printf '%s\n' "$*" >>"${BASHIO_TEST_LOG}"; }
-    bashio::log.warning() { printf '%s\n' "$*" >>"${BASHIO_TEST_LOG}"; }
-    bashio::log.error() { printf '%s\n' "$*" >>"${BASHIO_TEST_LOG}"; }
+    : > "${BASHIO_TEST_LOG}"
+    bashio::log.trace() { printf '%s\n' "$*" >> "${BASHIO_TEST_LOG}"; }
+    bashio::log.debug() { printf '%s\n' "$*" >> "${BASHIO_TEST_LOG}"; }
+    bashio::log.info() { printf '%s\n' "$*" >> "${BASHIO_TEST_LOG}"; }
+    bashio::log.warning() { printf '%s\n' "$*" >> "${BASHIO_TEST_LOG}"; }
+    bashio::log.error() { printf '%s\n' "$*" >> "${BASHIO_TEST_LOG}"; }
 
     # HIBP boundary stub. Defaults to an empty 200 response (no match).
     MOCK_BODY=''
@@ -33,14 +33,14 @@ setup() {
 }
 
 @test "pwned never logs the full password hash" {
-    bashio::pwned "test" >/dev/null
+    bashio::pwned "test" > /dev/null
     run cat "${BASHIO_TEST_LOG}"
     # Only the 5-char k-anonymity prefix may be logged, never the full SHA-1.
     [[ "${output}" != *"A94A8FE5CCB19BA61C4C0873D391E987982FBBD3"* ]]
 }
 
 @test "pwned never logs the plaintext password" {
-    bashio::pwned "SuperSecretValue" >/dev/null
+    bashio::pwned "SuperSecretValue" > /dev/null
     run cat "${BASHIO_TEST_LOG}"
     [[ "${output}" != *"SuperSecretValue"* ]]
 }
@@ -52,10 +52,10 @@ setup() {
     local captured="${BATS_TEST_TMPDIR}/curl_args"
     curl() {
         # Capture each argument on its own line so boundaries are preserved.
-        printf '%s\n' "$@" >"${captured}"
+        printf '%s\n' "$@" > "${captured}"
         printf '%s\n%s' "${MOCK_BODY}" "${MOCK_STATUS}"
     }
-    bashio::pwned "test" >/dev/null
+    bashio::pwned "test" > /dev/null
     run cat "${captured}"
     # The 5-char prefix is sent...
     [[ "${output}" == *"/A94A8"* ]]
@@ -67,10 +67,10 @@ setup() {
 @test "pwned identifies bashio by User-Agent" {
     local captured="${BATS_TEST_TMPDIR}/curl_args"
     curl() {
-        printf '%s\n' "$@" >"${captured}"
+        printf '%s\n' "$@" > "${captured}"
         printf '%s\n%s' "${MOCK_BODY}" "${MOCK_STATUS}"
     }
-    bashio::pwned "test" >/dev/null
+    bashio::pwned "test" > /dev/null
     run cat "${captured}"
     [[ "${output}" == *$'\n--user-agent\nbashio/'"${__BASHIO_VERSION}"$'\n'* ]]
 }

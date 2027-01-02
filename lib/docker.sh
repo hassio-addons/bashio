@@ -25,8 +25,8 @@ function bashio::docker() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'docker.info' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'docker.info' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -114,8 +114,8 @@ function bashio::docker.options() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    bashio::api.supervisor POST /docker/options "${options}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /docker/options "${options}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -137,8 +137,8 @@ function bashio::docker.registries() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'docker.registries' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'docker.registries' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -200,8 +200,8 @@ function bashio::docker.registries.add() {
         password "${password}")
     payload=$(bashio::var.json "${hostname}" "^${credentials}")
 
-    bashio::api.supervisor POST /docker/registries "${payload}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /docker/registries "${payload}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -216,7 +216,7 @@ function bashio::docker.registries.delete() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    bashio::api.supervisor DELETE "/docker/registries/${hostname}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor DELETE "/docker/registries/${hostname}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }

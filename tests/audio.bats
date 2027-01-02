@@ -18,14 +18,14 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "audio.update without a version posts to the update endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::audio.update
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /audio/update" ]
 }
 
 @test "audio.update with a version forwards it as a JSON object" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::audio.update "1.2.3"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /audio/update {"version":"1.2.3"}' ]
@@ -50,7 +50,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "audio.reload calls the reload endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::audio.reload
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /audio/reload" ]
@@ -68,7 +68,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "audio.restart calls the restart endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::audio.restart
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /audio/restart" ]
@@ -86,7 +86,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "audio.logs requests the logs endpoint in raw mode" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::audio.logs
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /audio/logs true" ]
@@ -97,21 +97,21 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "audio.volume posts index and volume to the device stream endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::audio.volume "output" "0" "0.5"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /audio/volume/output {"index":0,"volume":0.5}' ]
 }
 
 @test "audio.volume targets the application stream when requested" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::audio.volume "input" "2" "1" "true"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /audio/volume/input/application {"index":2,"volume":1}' ]
 }
 
 @test "audio.volume rejects an invalid stream type without calling the API" {
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     rc=0
     bashio::audio.volume "speaker" "0" "0.5" || rc=$?
     [ "${rc}" -ne 0 ]
@@ -119,7 +119,7 @@ setup() {
 }
 
 @test "audio.volume rejects a non-numeric index and cannot inject extra keys" {
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     rc=0
     bashio::audio.volume "output" '0,"x":1' "0.5" || rc=$?
     [ "${rc}" -ne 0 ]
@@ -127,7 +127,7 @@ setup() {
 }
 
 @test "audio.volume rejects a non-numeric volume without calling the API" {
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     rc=0
     bashio::audio.volume "output" "0" "loud" || rc=$?
     [ "${rc}" -ne 0 ]
@@ -146,30 +146,30 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "audio.mute posts index and active to the device stream endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::audio.mute "output" "1" "true"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /audio/mute/output {"index":1,"active":true}' ]
 }
 
 @test "audio.mute normalizes the active flag and cannot inject extra keys" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     run bashio::audio.mute "output" "1" 'true,"x":1'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/body")" = '{"index":1,"active":false}' ]
-    run jq -e 'has("x")' <"${BATS_TEST_TMPDIR}/body"
+    run jq -e 'has("x")' < "${BATS_TEST_TMPDIR}/body"
     [ "${status}" -ne 0 ]
 }
 
 @test "audio.mute targets the application stream when requested" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::audio.mute "input" "0" "false" "true"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /audio/mute/input/application {"index":0,"active":false}' ]
 }
 
 @test "audio.mute rejects an invalid stream type without calling the API" {
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     rc=0
     bashio::audio.mute "speaker" "0" "true" || rc=$?
     [ "${rc}" -ne 0 ]
@@ -188,22 +188,22 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "audio.default posts the stream name to the default endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::audio.default "output" "alsa_output.0"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /audio/default/output {"name":"alsa_output.0"}' ]
 }
 
 @test "audio.default escapes the name and cannot inject extra keys" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     run bashio::audio.default "output" 'x","y":"z'
     [ "${status}" -eq 0 ]
-    run jq -e 'has("y")' <"${BATS_TEST_TMPDIR}/body"
+    run jq -e 'has("y")' < "${BATS_TEST_TMPDIR}/body"
     [ "${status}" -ne 0 ]
 }
 
 @test "audio.default rejects an invalid stream type without calling the API" {
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     rc=0
     bashio::audio.default "speaker" "x" || rc=$?
     [ "${rc}" -ne 0 ]
@@ -222,17 +222,17 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "audio.profile posts the card and profile name" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::audio.profile "card0" "output:analog-stereo"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /audio/profile {"card":"card0","name":"output:analog-stereo"}' ]
 }
 
 @test "audio.profile escapes its arguments and cannot inject extra keys" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     run bashio::audio.profile 'x","y":"z' "name"
     [ "${status}" -eq 0 ]
-    run jq -e 'has("y")' <"${BATS_TEST_TMPDIR}/body"
+    run jq -e 'has("y")' < "${BATS_TEST_TMPDIR}/body"
     [ "${status}" -ne 0 ]
 }
 
@@ -249,7 +249,7 @@ setup() {
 
 @test "audio fetches info from the API and returns the raw object" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"version":"1.0","host":"172.30.32.1"}'
     }
     run bashio::audio
@@ -259,10 +259,10 @@ setup() {
 }
 
 @test "audio caches fetched info and avoids a second API call" {
-    echo 0 >"${BATS_TEST_TMPDIR}/api_calls"
+    echo 0 > "${BATS_TEST_TMPDIR}/api_calls"
     bashio::api.supervisor() {
         calls="$(cat "${BATS_TEST_TMPDIR}/api_calls")"
-        echo $((calls + 1)) >"${BATS_TEST_TMPDIR}/api_calls"
+        echo $((calls + 1)) > "${BATS_TEST_TMPDIR}/api_calls"
         printf '%s' '{"version":"1.0","host":"172.30.32.1"}'
     }
 
@@ -279,7 +279,7 @@ setup() {
 
 @test "audio applies a jq filter when provided" {
     bashio::api.supervisor() {
-        echo "$*" >>"${BATS_TEST_TMPDIR}/call"
+        echo "$*" >> "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"version":"1.0","host":"172.30.32.1"}'
     }
     run bashio::audio 'audio.custom' '.host'
@@ -290,7 +290,7 @@ setup() {
     run bashio::audio 'audio.custom' '.host'
     [ "${status}" -eq 0 ]
     [ "${output}" = "172.30.32.1" ]
-    [ "$(wc -l <"${BATS_TEST_TMPDIR}/call")" -eq 1 ]
+    [ "$(wc -l < "${BATS_TEST_TMPDIR}/call")" -eq 1 ]
 }
 
 @test "audio serves a cached value without calling the API" {
@@ -383,7 +383,7 @@ setup() {
 
 @test "audio.stats fetches stats from the API and returns the raw object" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"cpu_percent":1.5,"memory_usage":1024}'
     }
     run bashio::audio.stats
@@ -394,10 +394,10 @@ setup() {
 
 @test "audio.stats applies a jq filter when provided" {
     calls_file="${BATS_TEST_TMPDIR}/audio_stats_calls"
-    printf '%s' 0 >"${calls_file}"
+    printf '%s' 0 > "${calls_file}"
     bashio::api.supervisor() {
         calls="$(cat "${calls_file}")"
-        printf '%s' "$((calls + 1))" >"${calls_file}"
+        printf '%s' "$((calls + 1))" > "${calls_file}"
         printf '%s' '{"cpu_percent":1.5,"memory_usage":1024}'
     }
     run bashio::audio.stats 'audio.custom' '.cpu_percent'
@@ -413,12 +413,12 @@ setup() {
 
 @test "audio.stats uses cache on repeated calls with the same cache key" {
     calls_file="${BATS_TEST_TMPDIR}/stats_calls"
-    printf '0' >"${calls_file}"
+    printf '0' > "${calls_file}"
 
     bashio::api.supervisor() {
         calls="$(cat "${calls_file}")"
         calls="$((calls + 1))"
-        printf '%s' "${calls}" >"${calls_file}"
+        printf '%s' "${calls}" > "${calls_file}"
         printf '%s' '{"cpu_percent":1.5,"memory_usage":1024}'
     }
 

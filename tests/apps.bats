@@ -29,7 +29,7 @@ store_listing() {
 # ------------------------------------------------------------------------------
 
 @test "addons.reload posts to the reload endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::apps.reload
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /addons/reload" ]
@@ -43,42 +43,42 @@ store_listing() {
 }
 
 @test "addon.start posts to the start endpoint for a given slug" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.start "example"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /addons/example/start" ]
 }
 
 @test "addon.start defaults to the self slug" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.start
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /addons/self/start" ]
 }
 
 @test "addon.restart posts to the restart endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.restart "example"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /addons/example/restart" ]
 }
 
 @test "addon.stop posts to the stop endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.stop "example"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /addons/example/stop" ]
 }
 
 @test "addon.rebuild posts to the rebuild endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.rebuild "example"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /addons/example/rebuild" ]
 }
 
 @test "addon.install posts to the store install endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.install "example"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /store/addons/example/install" ]
@@ -92,7 +92,7 @@ store_listing() {
 }
 
 @test "addon.uninstall posts to the uninstall endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.uninstall "example"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /addons/example/uninstall" ]
@@ -106,7 +106,7 @@ store_listing() {
 }
 
 @test "addon.update posts to the store update endpoint for an explicit slug" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.update "example"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /store/addons/example/update" ]
@@ -116,7 +116,7 @@ store_listing() {
     # self is not valid on the store endpoint, so the resolver must swap it for
     # the real slug obtained via addon.slug.
     bashio::app.slug() { printf '%s' "resolved_self"; }
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.update "self"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /store/addons/resolved_self/update" ]
@@ -130,14 +130,14 @@ store_listing() {
 }
 
 @test "addon.logs requests raw logs output" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.logs "example"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /addons/example/logs true" ]
 }
 
 @test "addon.documentation requests raw documentation for an explicit slug" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.documentation "example"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /addons/example/documentation true" ]
@@ -145,14 +145,14 @@ store_listing() {
 
 @test "addon.documentation resolves self before requesting" {
     bashio::app.slug() { printf '%s' "resolved_self"; }
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.documentation "self"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /addons/resolved_self/documentation true" ]
 }
 
 @test "addon.changelog requests raw changelog for an explicit slug" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.changelog "example"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /addons/example/changelog true" ]
@@ -160,7 +160,7 @@ store_listing() {
 
 @test "addon.changelog resolves self before requesting" {
     bashio::app.slug() { printf '%s' "resolved_self"; }
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.changelog "self"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /addons/resolved_self/changelog true" ]
@@ -181,15 +181,15 @@ store_listing() {
 
 @test "addons caches the unfiltered store listing as store.addons.info" {
     bashio::api.supervisor() { store_listing; }
-    bashio::apps >/dev/null
+    bashio::apps > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/store.addons.info.cache" ]
-    run jq -r '.addons | length' <"${__BASHIO_CACHE_DIR}/store.addons.info.cache"
+    run jq -r '.addons | length' < "${__BASHIO_CACHE_DIR}/store.addons.info.cache"
     [ "${output}" = "2" ]
 }
 
 @test "addons caches the filtered list under the default cache key" {
     bashio::api.supervisor() { store_listing; }
-    bashio::apps >/dev/null
+    bashio::apps > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/addons.list.cache" ]
     run cat "${__BASHIO_CACHE_DIR}/addons.list.cache"
     [ "${lines[0]}" = "alpha" ]
@@ -198,7 +198,7 @@ store_listing() {
 
 @test "addons serves the filtered list from cache without hitting the API" {
     mkdir -p "${__BASHIO_CACHE_DIR}"
-    printf '%s' "cached-value" >"${__BASHIO_CACHE_DIR}/addons.list.cache"
+    printf '%s' "cached-value" > "${__BASHIO_CACHE_DIR}/addons.list.cache"
     bashio::api.supervisor() {
         echo "API SHOULD NOT BE CALLED"
         return 1
@@ -210,7 +210,7 @@ store_listing() {
 
 @test "addons reuses the cached store.addons.info instead of calling the API" {
     mkdir -p "${__BASHIO_CACHE_DIR}"
-    store_listing >"${__BASHIO_CACHE_DIR}/store.addons.info.cache"
+    store_listing > "${__BASHIO_CACHE_DIR}/store.addons.info.cache"
     bashio::api.supervisor() {
         echo "API SHOULD NOT BE CALLED"
         return 1
@@ -224,7 +224,7 @@ store_listing() {
 @test "addons fails when the store listing API call fails" {
     bashio::api.supervisor() { return 1; }
     rc=0
-    bashio::apps >/dev/null || rc=$?
+    bashio::apps > /dev/null || rc=$?
     [ "${rc}" -ne 0 ]
 }
 
@@ -232,7 +232,7 @@ store_listing() {
     # The first call returns the store listing (alpha is installed), the second
     # must therefore target the installed-addon info endpoint.
     bashio::api.supervisor() {
-        echo "$*" >>"${BATS_TEST_TMPDIR}/calls"
+        echo "$*" >> "${BATS_TEST_TMPDIR}/calls"
         if [[ "$2" == "/store/addons" ]]; then
             store_listing
         else
@@ -249,7 +249,7 @@ store_listing() {
 
 @test "addons for an uninstalled slug fetches from the store addon endpoint" {
     bashio::api.supervisor() {
-        echo "$*" >>"${BATS_TEST_TMPDIR}/calls"
+        echo "$*" >> "${BATS_TEST_TMPDIR}/calls"
         if [[ "$2" == "/store/addons" ]]; then
             store_listing
         else
@@ -267,7 +267,7 @@ store_listing() {
     # self is known to be installed, so the restricted /store/addons listing
     # must not be consulted at all; the only call is the installed-info endpoint.
     bashio::api.supervisor() {
-        echo "$*" >>"${BATS_TEST_TMPDIR}/calls"
+        echo "$*" >> "${BATS_TEST_TMPDIR}/calls"
         if [[ "$2" == "/store/addons" ]]; then
             store_listing
         else
@@ -286,7 +286,7 @@ store_listing() {
     # When the per-addon info is already cached, the install state is known, so
     # the restricted /store/addons listing must not be consulted.
     bashio::cache.set "addons.alpha.info" '{"slug":"alpha"}'
-    bashio::api.supervisor() { echo "$*" >>"${BATS_TEST_TMPDIR}/calls"; }
+    bashio::api.supervisor() { echo "$*" >> "${BATS_TEST_TMPDIR}/calls"; }
     run bashio::apps "alpha"
     [ "${status}" -eq 0 ]
     [ "${output}" = "alpha" ]
@@ -320,14 +320,14 @@ store_listing() {
     }
     run bashio::apps "alpha" false false
     [ "${status}" -eq 0 ]
-    run jq -r '.name' <<<"${output}"
+    run jq -r '.name' <<< "${output}"
     [ "${output}" = "Alpha App" ]
 }
 
 @test "addons fails when the jq filter is invalid" {
     bashio::api.supervisor() { store_listing; }
     rc=0
-    bashio::apps false false '.[' >/dev/null 2>&1 || rc=$?
+    bashio::apps false false '.[' > /dev/null 2>&1 || rc=$?
     [ "${rc}" -ne 0 ]
 }
 
@@ -750,7 +750,7 @@ get_field() {
 }
 
 @test "addon.auto_update posts the value as a raw boolean" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.auto_update "alpha" "true"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /addons/alpha/options {"auto_update":true}' ]
@@ -764,13 +764,13 @@ get_field() {
 }
 
 @test "addon.auto_update normalizes the value and cannot inject extra options" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     # A crafted value must not break out into additional options keys; anything
     # that is not strictly true is treated as false.
     run bashio::app.auto_update "alpha" 'true,"rootfs_path":"/"'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/body")" = '{"auto_update":false}' ]
-    run jq -e 'has("rootfs_path")' <"${BATS_TEST_TMPDIR}/body"
+    run jq -e 'has("rootfs_path")' < "${BATS_TEST_TMPDIR}/body"
     [ "${status}" -ne 0 ]
 }
 
@@ -780,7 +780,7 @@ get_field() {
 }
 
 @test "addon.boot posts the value as a JSON string" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.boot "alpha" "manual"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /addons/alpha/options {"boot":"manual"}' ]
@@ -799,18 +799,18 @@ get_field() {
 }
 
 @test "addon.ingress_panel posts the value as a raw boolean" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.ingress_panel "alpha" "true"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /addons/alpha/options {"ingress_panel":true}' ]
 }
 
 @test "addon.ingress_panel normalizes the value and cannot inject extra options" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     run bashio::app.ingress_panel "alpha" 'true,"rootfs_path":"/"'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/body")" = '{"ingress_panel":false}' ]
-    run jq -e 'has("rootfs_path")' <"${BATS_TEST_TMPDIR}/body"
+    run jq -e 'has("rootfs_path")' < "${BATS_TEST_TMPDIR}/body"
     [ "${status}" -ne 0 ]
 }
 
@@ -820,18 +820,18 @@ get_field() {
 }
 
 @test "addon.watchdog posts the value as a raw boolean" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.watchdog "alpha" "false"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /addons/alpha/options {"watchdog":false}' ]
 }
 
 @test "addon.watchdog normalizes the value and cannot inject extra options" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     run bashio::app.watchdog "alpha" 'true,"rootfs_path":"/"'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/body")" = '{"watchdog":false}' ]
-    run jq -e 'has("rootfs_path")' <"${BATS_TEST_TMPDIR}/body"
+    run jq -e 'has("rootfs_path")' < "${BATS_TEST_TMPDIR}/body"
     [ "${status}" -ne 0 ]
 }
 
@@ -853,14 +853,14 @@ get_field() {
 }
 
 @test "addon.audio_input posts the value as a JSON string" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.audio_input "alpha" "hw:1,0"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /addons/alpha/options {"audio_input":"hw:1,0"}' ]
 }
 
 @test "addon.audio_output posts the value as a JSON string" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.audio_output "alpha" "hw:0,0"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /addons/alpha/options {"audio_output":"hw:0,0"}' ]
@@ -880,14 +880,14 @@ get_field() {
 @test "addon.options reads the options object" {
     run get_field '{"slug":"alpha","options":{"foo":"bar"}}' bashio::app.options
     [ "${status}" -eq 0 ]
-    run jq -r '.foo' <<<"${output}"
+    run jq -r '.foo' <<< "${output}"
     [ "${output}" = "bar" ]
 }
 
 @test "addon.options posts the given options as a raw JSON body" {
     # The second positional argument is wrapped under the options key as raw
     # JSON via the ^ prefix internally.
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.options "alpha" '{"foo":"bar"}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /addons/alpha/options {"options":{"foo":"bar"}}' ]
@@ -910,14 +910,14 @@ get_field() {
         if [[ $# -le 1 ]]; then
             printf '%s' '{"existing":"x"}'
         else
-            printf '%s' "$2" >"${BATS_TEST_TMPDIR}/opts"
+            printf '%s' "$2" > "${BATS_TEST_TMPDIR}/opts"
         fi
     }
     bashio::app.option "name" 'a","injected":"b'
     # The crafted value is stored verbatim as a string...
-    [ "$(jq -r '.name' <"${BATS_TEST_TMPDIR}/opts")" = 'a","injected":"b' ]
+    [ "$(jq -r '.name' < "${BATS_TEST_TMPDIR}/opts")" = 'a","injected":"b' ]
     # ...and must not have injected a separate key.
-    run jq -e 'has("injected")' <"${BATS_TEST_TMPDIR}/opts"
+    run jq -e 'has("injected")' < "${BATS_TEST_TMPDIR}/opts"
     [ "${status}" -ne 0 ]
 }
 
@@ -926,11 +926,11 @@ get_field() {
         if [[ $# -le 1 ]]; then
             printf '%s' '{}'
         else
-            printf '%s' "$2" >"${BATS_TEST_TMPDIR}/opts"
+            printf '%s' "$2" > "${BATS_TEST_TMPDIR}/opts"
         fi
     }
     bashio::app.option "enabled" "^true"
-    run jq -e '.enabled == true' <"${BATS_TEST_TMPDIR}/opts"
+    run jq -e '.enabled == true' < "${BATS_TEST_TMPDIR}/opts"
     [ "${status}" -eq 0 ]
 }
 
@@ -939,11 +939,11 @@ get_field() {
         if [[ $# -le 1 ]]; then
             printf '%s' '{"name":"old"}'
         else
-            printf '%s' "$2" >"${BATS_TEST_TMPDIR}/opts"
+            printf '%s' "$2" > "${BATS_TEST_TMPDIR}/opts"
         fi
     }
     bashio::app.option "name" "new"
-    [ "$(jq -r '.name' <"${BATS_TEST_TMPDIR}/opts")" = "new" ]
+    [ "$(jq -r '.name' < "${BATS_TEST_TMPDIR}/opts")" = "new" ]
 }
 
 @test "addon.option removes a key when no value is given" {
@@ -951,15 +951,15 @@ get_field() {
         if [[ $# -le 1 ]]; then
             printf '%s' '{"keep":"yes","drop":"no"}'
         else
-            printf '%s' "$2" >"${BATS_TEST_TMPDIR}/opts"
+            printf '%s' "$2" > "${BATS_TEST_TMPDIR}/opts"
         fi
     }
     bashio::app.option "drop"
     # The dropped key is gone...
-    run jq -e 'has("drop")' <"${BATS_TEST_TMPDIR}/opts"
+    run jq -e 'has("drop")' < "${BATS_TEST_TMPDIR}/opts"
     [ "${status}" -ne 0 ]
     # ...while the other key is untouched.
-    [ "$(jq -r '.keep' <"${BATS_TEST_TMPDIR}/opts")" = "yes" ]
+    [ "$(jq -r '.keep' < "${BATS_TEST_TMPDIR}/opts")" = "yes" ]
 }
 
 @test "addon.option sets a raw JSON object with the ^ prefix" {
@@ -967,11 +967,11 @@ get_field() {
         if [[ $# -le 1 ]]; then
             printf '%s' '{}'
         else
-            printf '%s' "$2" >"${BATS_TEST_TMPDIR}/opts"
+            printf '%s' "$2" > "${BATS_TEST_TMPDIR}/opts"
         fi
     }
     bashio::app.option "nested" '^{"a":1}'
-    run jq -e '.nested.a == 1' <"${BATS_TEST_TMPDIR}/opts"
+    run jq -e '.nested.a == 1' < "${BATS_TEST_TMPDIR}/opts"
     [ "${status}" -eq 0 ]
 }
 
@@ -981,13 +981,13 @@ get_field() {
 
 @test "addon.config requests the self options config" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"foo":"bar"}'
     }
     run bashio::app.config
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /addons/self/options/config false" ]
-    run jq -r '.foo' <<<"${output}"
+    run jq -r '.foo' <<< "${output}"
     [ "${output}" = "bar" ]
 }
 
@@ -1000,7 +1000,7 @@ get_field() {
 
 @test "addon.config serves from cache without calling the API" {
     mkdir -p "${__BASHIO_CACHE_DIR}"
-    printf '%s' '{"cached":true}' >"${__BASHIO_CACHE_DIR}/addons.self.options.config.cache"
+    printf '%s' '{"cached":true}' > "${__BASHIO_CACHE_DIR}/addons.self.options.config.cache"
     bashio::api.supervisor() {
         echo "API SHOULD NOT BE CALLED"
         return 1
@@ -1013,7 +1013,7 @@ get_field() {
 @test "addon.config fails when the API call fails" {
     bashio::api.supervisor() { return 1; }
     rc=0
-    bashio::app.config >/dev/null || rc=$?
+    bashio::app.config > /dev/null || rc=$?
     [ "${rc}" -ne 0 ]
 }
 
@@ -1024,7 +1024,7 @@ get_field() {
 @test "addon.network returns the network map when present" {
     run get_field '{"slug":"alpha","network":{"80/tcp":8080}}' bashio::app.network
     [ "${status}" -eq 0 ]
-    run jq -r '."80/tcp"' <<<"${output}"
+    run jq -r '."80/tcp"' <<< "${output}"
     [ "${output}" = "8080" ]
 }
 
@@ -1034,7 +1034,7 @@ get_field() {
 }
 
 @test "addon.network posts the given network map as a raw JSON body" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::app.network "alpha" '{"80/tcp":8080}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /addons/alpha/options {"network":{"80/tcp":8080}}' ]
@@ -1049,7 +1049,7 @@ get_field() {
 
 @test "addon.network_description returns the descriptions when present" {
     run get_field '{"slug":"alpha","network_description":{"80/tcp":"Web"}}' bashio::app.network_description
-    run jq -r '."80/tcp"' <<<"${output}"
+    run jq -r '."80/tcp"' <<< "${output}"
     [ "${output}" = "Web" ]
 }
 
@@ -1074,16 +1074,16 @@ get_field() {
     # third argument switches the function into set mode.
     bashio::app.network() {
         if [[ $# -ge 2 ]]; then
-            echo "$2" >"${BATS_TEST_TMPDIR}/net"
+            echo "$2" > "${BATS_TEST_TMPDIR}/net"
         else
             printf '%s' '{"80/tcp":8080}'
         fi
     }
     run bashio::app.port "443" "alpha" "8443"
     [ "${status}" -eq 0 ]
-    [ "$(jq -r '."443/tcp"' <"${BATS_TEST_TMPDIR}/net")" = "8443" ]
+    [ "$(jq -r '."443/tcp"' < "${BATS_TEST_TMPDIR}/net")" = "8443" ]
     # The pre-existing mapping is preserved.
-    [ "$(jq -r '."80/tcp"' <"${BATS_TEST_TMPDIR}/net")" = "8080" ]
+    [ "$(jq -r '."80/tcp"' < "${BATS_TEST_TMPDIR}/net")" = "8080" ]
 }
 
 @test "addon.port_description reads the description, defaulting to tcp" {
@@ -1101,7 +1101,7 @@ stats_field() {
     shift
     BODY="${body}"
     bashio::api.supervisor() {
-        echo "$*" >>"${BATS_TEST_TMPDIR}/calls"
+        echo "$*" >> "${BATS_TEST_TMPDIR}/calls"
         printf '%s' "${BODY}"
     }
     "$@" "alpha"
@@ -1117,20 +1117,20 @@ stats_field() {
 @test "addon.stats fails when the API call fails" {
     bashio::api.supervisor() { return 1; }
     rc=0
-    bashio::app.stats "alpha" >/dev/null || rc=$?
+    bashio::app.stats "alpha" > /dev/null || rc=$?
     [ "${rc}" -ne 0 ]
 }
 
 @test "addon.stats serves from its cache key without calling the API" {
     mkdir -p "${__BASHIO_CACHE_DIR}"
-    printf '%s' '{"cpu_percent":9}' >"${__BASHIO_CACHE_DIR}/addons.alpha.stats.cache"
+    printf '%s' '{"cpu_percent":9}' > "${__BASHIO_CACHE_DIR}/addons.alpha.stats.cache"
     bashio::api.supervisor() {
         echo "API SHOULD NOT BE CALLED"
         return 1
     }
     run bashio::app.stats "alpha"
     [ "${status}" -eq 0 ]
-    run jq -r '.cpu_percent' <<<"${output}"
+    run jq -r '.cpu_percent' <<< "${output}"
     [ "${output}" = "9" ]
 }
 
@@ -1147,7 +1147,7 @@ stats_field() {
 @test "addon.cpu_percent fails when the API call fails" {
     bashio::api.supervisor() { return 1; }
     rc=0
-    bashio::app.cpu_percent "alpha" >/dev/null 2>&1 || rc=$?
+    bashio::app.cpu_percent "alpha" > /dev/null 2>&1 || rc=$?
     [ "${rc}" -ne 0 ]
 }
 
@@ -1160,7 +1160,7 @@ stats_field() {
 @test "addon.memory_usage fails when the API call fails" {
     bashio::api.supervisor() { return 1; }
     rc=0
-    bashio::app.memory_usage "alpha" >/dev/null 2>&1 || rc=$?
+    bashio::app.memory_usage "alpha" > /dev/null 2>&1 || rc=$?
     [ "${rc}" -ne 0 ]
 }
 
@@ -1173,7 +1173,7 @@ stats_field() {
 @test "addon.memory_limit fails when the API call fails" {
     bashio::api.supervisor() { return 1; }
     rc=0
-    bashio::app.memory_limit "alpha" >/dev/null 2>&1 || rc=$?
+    bashio::app.memory_limit "alpha" > /dev/null 2>&1 || rc=$?
     [ "${rc}" -ne 0 ]
 }
 
@@ -1186,7 +1186,7 @@ stats_field() {
 @test "addon.memory_percent fails when the API call fails" {
     bashio::api.supervisor() { return 1; }
     rc=0
-    bashio::app.memory_percent "alpha" >/dev/null 2>&1 || rc=$?
+    bashio::app.memory_percent "alpha" > /dev/null 2>&1 || rc=$?
     [ "${rc}" -ne 0 ]
 }
 
@@ -1199,7 +1199,7 @@ stats_field() {
 @test "addon.network_tx fails when the API call fails" {
     bashio::api.supervisor() { return 1; }
     rc=0
-    bashio::app.network_tx "alpha" >/dev/null 2>&1 || rc=$?
+    bashio::app.network_tx "alpha" > /dev/null 2>&1 || rc=$?
     [ "${rc}" -ne 0 ]
 }
 
@@ -1212,7 +1212,7 @@ stats_field() {
 @test "addon.network_rx fails when the API call fails" {
     bashio::api.supervisor() { return 1; }
     rc=0
-    bashio::app.network_rx "alpha" >/dev/null 2>&1 || rc=$?
+    bashio::app.network_rx "alpha" > /dev/null 2>&1 || rc=$?
     [ "${rc}" -ne 0 ]
 }
 
@@ -1225,7 +1225,7 @@ stats_field() {
 @test "addon.blk_read fails when the API call fails" {
     bashio::api.supervisor() { return 1; }
     rc=0
-    bashio::app.blk_read "alpha" >/dev/null 2>&1 || rc=$?
+    bashio::app.blk_read "alpha" > /dev/null 2>&1 || rc=$?
     [ "${rc}" -ne 0 ]
 }
 
@@ -1238,7 +1238,7 @@ stats_field() {
 @test "addon.blk_write fails when the API call fails" {
     bashio::api.supervisor() { return 1; }
     rc=0
-    bashio::app.blk_write "alpha" >/dev/null 2>&1 || rc=$?
+    bashio::app.blk_write "alpha" > /dev/null 2>&1 || rc=$?
     [ "${rc}" -ne 0 ]
 }
 
@@ -1287,8 +1287,8 @@ stats_field() {
     bashio::log.warning() { warns=$((warns + 1)); }
     # Direct calls (no run/command-substitution) so the warn-once state and the
     # counter both live in this shell.
-    bashio::addon.name "self" >/dev/null
-    bashio::addon.name "self" >/dev/null
+    bashio::addon.name "self" > /dev/null
+    bashio::addon.name "self" > /dev/null
     [ "${warns}" -eq 1 ]
 }
 

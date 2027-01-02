@@ -40,7 +40,7 @@ setup() {
 @test "info calls GET /info" {
     local call_args="${BATS_TEST_TMPDIR}/args"
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${call_args}"
+        printf '%s' "$*" > "${call_args}"
         printf '%s' "${INFO_JSON}"
     }
     run bashio::info
@@ -59,13 +59,13 @@ setup() {
 
 @test "info returns cached data on a second call without hitting the API" {
     local call_file="${BATS_TEST_TMPDIR}/calls"
-    printf '0' >"${call_file}"
+    printf '0' > "${call_file}"
     bashio::api.supervisor() {
-        printf '%d' $(($(cat "${call_file}") + 1)) >"${call_file}"
+        printf '%d' $(($(cat "${call_file}") + 1)) > "${call_file}"
         printf '%s' "${INFO_JSON}"
     }
-    bashio::info >/dev/null
-    bashio::info >/dev/null
+    bashio::info > /dev/null
+    bashio::info > /dev/null
     [ "$(cat "${call_file}")" -eq 1 ]
 }
 
@@ -347,9 +347,9 @@ i386" ]
 
 @test "info getters cache each field independently" {
     local call_file="${BATS_TEST_TMPDIR}/calls2"
-    printf '0' >"${call_file}"
+    printf '0' > "${call_file}"
     bashio::api.supervisor() {
-        printf '%d' $(($(cat "${call_file}") + 1)) >"${call_file}"
+        printf '%d' $(($(cat "${call_file}") + 1)) > "${call_file}"
         printf '%s' "${INFO_JSON}"
     }
     # Call the field getter so its filtered value is cached under its own key
@@ -363,7 +363,7 @@ i386" ]
     # Re-call the same getter with a now-failing api stub. If the per-field value
     # were not cached on its own key, this would fall through to the API and fail.
     bashio::api.supervisor() {
-        printf '%d' $(($(cat "${call_file}") + 1)) >"${call_file}"
+        printf '%d' $(($(cat "${call_file}") + 1)) > "${call_file}"
         return 1
     }
     [ "$(bashio::info.arch)" = "amd64" ]

@@ -98,11 +98,11 @@ setup() {
     __BASHIO_SUPERVISOR_TOKEN="SUPER_SECRET_TOKEN"
     # Record curl's arguments and its stdin (the -H @- header) separately.
     curl() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/argv"
-        cat >"${BATS_TEST_TMPDIR}/stdin"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/argv"
+        cat > "${BATS_TEST_TMPDIR}/stdin"
         printf '%s\n%s' '{"result":"ok"}' '200'
     }
-    bashio::api.supervisor GET /test true >/dev/null
+    bashio::api.supervisor GET /test true > /dev/null
     # The token must not appear in the process arguments...
     run cat "${BATS_TEST_TMPDIR}/argv"
     [[ "${output}" != *"SUPER_SECRET_TOKEN"* ]]
@@ -114,7 +114,7 @@ setup() {
 @test "api.supervisor keeps the POST body out of the curl arguments" {
     # Record argv, and resolve the --data-binary @file reference to its content.
     curl() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/argv"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/argv"
         local prev='' arg body=''
         for arg in "$@"; do
             if [[ "${prev}" == "--data-binary" || "${prev}" == "--data" || "${prev}" == "-d" ]]; then
@@ -123,14 +123,14 @@ setup() {
             prev="${arg}"
         done
         if [[ "${body}" == @* ]]; then
-            cat "${body:1}" >"${BATS_TEST_TMPDIR}/body"
+            cat "${body:1}" > "${BATS_TEST_TMPDIR}/body"
         else
-            printf '%s' "${body}" >"${BATS_TEST_TMPDIR}/body"
+            printf '%s' "${body}" > "${BATS_TEST_TMPDIR}/body"
         fi
-        cat >/dev/null
+        cat > /dev/null
         printf '%s\n%s' '{"result":"ok"}' '200'
     }
-    bashio::api.supervisor POST /test '{"password":"SUPER_SECRET_BODY"}' >/dev/null
+    bashio::api.supervisor POST /test '{"password":"SUPER_SECRET_BODY"}' > /dev/null
     # The body must not appear in the process arguments...
     run cat "${BATS_TEST_TMPDIR}/argv"
     [[ "${output}" != *"SUPER_SECRET_BODY"* ]]
@@ -149,7 +149,7 @@ setup() {
         printf '%s\n%s' '{"result":"ok"}' '200'
     }
     rc=0
-    bashio::api.supervisor POST /test '{}' >/dev/null || rc=$?
+    bashio::api.supervisor POST /test '{}' > /dev/null || rc=$?
     # It must report the failure...
     [ "${rc}" -ne 0 ]
     [ -n "${msg}" ]
@@ -170,7 +170,7 @@ setup() {
         printf '%s\n%s' '{"result":"ok"}' '200'
     }
     rc=0
-    bashio::api.supervisor POST /test '{"password":"x"}' >/dev/null || rc=$?
+    bashio::api.supervisor POST /test '{"password":"x"}' > /dev/null || rc=$?
     # It must report the failure without sending the request...
     [ "${rc}" -ne 0 ]
     [ -n "${msg}" ]
@@ -192,7 +192,7 @@ setup() {
     log_out=''
     bashio::log.debug() { log_out+=" $*"; }
     bashio::log.trace() { log_out+=" $*"; }
-    bashio::api.supervisor POST /test '{"password":"SECRET_IN_BODY"}' >/dev/null
+    bashio::api.supervisor POST /test '{"password":"SECRET_IN_BODY"}' > /dev/null
     [[ "${log_out}" != *"SECRET_IN_BODY"* ]]
 }
 
@@ -201,10 +201,10 @@ setup() {
     # not survive into the test; set it as bashio.sh does by default.
     __BASHIO_HASS_SOURCE=''
     curl() {
-        printf '%s\n' "$@" >"${BATS_TEST_TMPDIR}/argv"
+        printf '%s\n' "$@" > "${BATS_TEST_TMPDIR}/argv"
         printf '%s\n%s' '{"result":"ok"}' '200'
     }
-    bashio::api.supervisor GET /test true >/dev/null
+    bashio::api.supervisor GET /test true > /dev/null
     run cat "${BATS_TEST_TMPDIR}/argv"
     [[ "${output}" == *$'\n--user-agent\nbashio/'"${__BASHIO_VERSION}"$'\n'* ]]
     [[ "${output}" != *"X-Hass-Source"* ]]
@@ -213,10 +213,10 @@ setup() {
 @test "api.supervisor sends X-Hass-Source when an app sets one" {
     __BASHIO_HASS_SOURCE="my-app"
     curl() {
-        printf '%s\n' "$@" >"${BATS_TEST_TMPDIR}/argv"
+        printf '%s\n' "$@" > "${BATS_TEST_TMPDIR}/argv"
         printf '%s\n%s' '{"result":"ok"}' '200'
     }
-    bashio::api.supervisor GET /test true >/dev/null
+    bashio::api.supervisor GET /test true > /dev/null
     run cat "${BATS_TEST_TMPDIR}/argv"
     [[ "${output}" == *$'\n-H\nX-Hass-Source: my-app\n'* ]]
     [[ "${output}" == *$'\n--user-agent\nbashio/'"${__BASHIO_VERSION}"$'\n'* ]]
@@ -244,8 +244,8 @@ setup() {
     __BASHIO_SUPERVISOR_API="http://supervisor"
     __BASHIO_SUPERVISOR_TOKEN="SUPER_SECRET_TOKEN"
     curl() {
-        printf '%s\n' "$@" >"${BATS_TEST_TMPDIR}/argv"
-        cat >"${BATS_TEST_TMPDIR}/stdin"
+        printf '%s\n' "$@" > "${BATS_TEST_TMPDIR}/argv"
+        cat > "${BATS_TEST_TMPDIR}/stdin"
         printf '%s\n%s' '{"result":"ok","data":{"hello":"world"}}' '200'
     }
     run bashio::api.supervisor GET /test false '.hello'
@@ -264,8 +264,8 @@ setup() {
     __BASHIO_SUPERVISOR_API="http://supervisor"
     __BASHIO_SUPERVISOR_TOKEN="SUPER_SECRET_TOKEN"
     curl() {
-        printf '%s\n' "$@" >"${BATS_TEST_TMPDIR}/argv"
-        cat >"${BATS_TEST_TMPDIR}/stdin"
+        printf '%s\n' "$@" > "${BATS_TEST_TMPDIR}/argv"
+        cat > "${BATS_TEST_TMPDIR}/stdin"
         printf '%s\n%s' '{"result":"ok","data":{"hello":"world"}}' '200'
     }
     run bashio::api.supervisor GET /test false '.hello'
@@ -296,11 +296,11 @@ setup() {
 @test "api.supervisor sends the POST body over the Unix socket" {
     __BASHIO_SUPERVISOR_SOCKET="/run/supervisor/api/supervisor.sock"
     curl() {
-        printf '%s\n' "$@" >"${BATS_TEST_TMPDIR}/argv"
+        printf '%s\n' "$@" > "${BATS_TEST_TMPDIR}/argv"
         local prev='' arg
         for arg in "$@"; do
             if [[ "${prev}" == "--data-binary" && "${arg}" == @* ]]; then
-                cat "${arg:1}" >"${BATS_TEST_TMPDIR}/body"
+                cat "${arg:1}" > "${BATS_TEST_TMPDIR}/body"
             fi
             prev="${arg}"
         done

@@ -19,7 +19,7 @@ setup() {
 
 @test "resolution fetches the info endpoint and returns the raw body" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"unsupported":[],"unhealthy":[]}'
     }
     run bashio::resolution
@@ -45,7 +45,7 @@ setup() {
 
 @test "resolution serves a previously cached value without calling the API" {
     bashio::cache.set 'resolution.info.cached' 'cached-value'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::resolution 'resolution.info.cached'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-value" ]
@@ -154,7 +154,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "resolution.suggestion.apply posts to the suggestion endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::resolution.suggestion.apply "abcd-1234"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /resolution/suggestion/abcd-1234" ]
@@ -172,7 +172,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "resolution.suggestion.dismiss deletes the suggestion endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::resolution.suggestion.dismiss "abcd-1234"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "DELETE /resolution/suggestion/abcd-1234" ]
@@ -190,7 +190,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "resolution.issue.dismiss deletes the issue endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::resolution.issue.dismiss "ef01-5678"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "DELETE /resolution/issue/ef01-5678" ]
@@ -208,7 +208,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "resolution.check posts to the check run endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::resolution.check "free_space"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /resolution/check/free_space/run" ]
@@ -226,7 +226,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "resolution.healthcheck posts to the healthcheck endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::resolution.healthcheck
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /resolution/healthcheck" ]

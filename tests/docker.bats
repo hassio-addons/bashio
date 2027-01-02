@@ -20,7 +20,7 @@ setup() {
 
 @test "docker fetches the info endpoint and returns the raw body" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"version":"24.0.7","storage":"overlay2"}'
     }
     run bashio::docker
@@ -46,7 +46,7 @@ setup() {
 
 @test "docker serves a previously cached value without calling the API" {
     bashio::cache.set 'docker.info.cached' 'cached-value'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::docker 'docker.info.cached'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-value" ]
@@ -162,7 +162,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "docker.options posts the options object to the options endpoint" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::docker.options '{"enable_ipv6":true}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /docker/options {"enable_ipv6":true}' ]
@@ -171,10 +171,10 @@ setup() {
 @test "docker.options flushes the cache" {
     # Prime the cache first.
     bashio::api.supervisor() { printf '%s' '{"version":"24.0.7"}'; }
-    bashio::docker >/dev/null
+    bashio::docker > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/docker.info.cache" ]
 
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call2"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call2"; }
     bashio::docker.options '{"mtu":1500}'
     [ -d "${__BASHIO_CACHE_DIR}" ]
     [ -z "$(ls -A "${__BASHIO_CACHE_DIR}")" ]
@@ -182,7 +182,7 @@ setup() {
 
 @test "docker.options propagates an API failure" {
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         return 1
     }
     run bashio::docker.options '{"mtu":1500}'
@@ -196,7 +196,7 @@ setup() {
 
 @test "docker.registries fetches the registries endpoint and returns the raw body" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"registries":{"hub.docker.com":{"username":"alice"}}}'
     }
     run bashio::docker.registries
@@ -222,7 +222,7 @@ setup() {
 
 @test "docker.registries serves a previously cached value without calling the API" {
     bashio::cache.set 'docker.registries.cached' 'cached-registries'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::docker.registries 'docker.registries.cached'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-registries" ]
@@ -234,7 +234,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "docker.registries.add posts the exact nested credentials body" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::docker.registries.add "hub.docker.com" "alice" "s3cret"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = \
@@ -242,7 +242,7 @@ setup() {
 }
 
 @test "docker.registries.add JSON escapes hostile credential values" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     run bashio::docker.registries.add 'reg"x' 'a"b' 'c\d'
     [ "${status}" -eq 0 ]
     # The posted body must be valid JSON with the values preserved verbatim.
@@ -257,10 +257,10 @@ setup() {
     bashio::api.supervisor() {
         printf '%s' '{"registries":{"hub.docker.com":{"username":"alice"}}}'
     }
-    bashio::docker.registries >/dev/null
+    bashio::docker.registries > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/docker.registries.cache" ]
 
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call2"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call2"; }
     bashio::docker.registries.add "hub.docker.com" "alice" "s3cret"
     [ -d "${__BASHIO_CACHE_DIR}" ]
     [ -z "$(ls -A "${__BASHIO_CACHE_DIR}")" ]
@@ -268,7 +268,7 @@ setup() {
 
 @test "docker.registries.add propagates an API failure" {
     bashio::api.supervisor() {
-        printf '%s' "$2" >"${BATS_TEST_TMPDIR}/endpoint"
+        printf '%s' "$2" > "${BATS_TEST_TMPDIR}/endpoint"
         return 1
     }
     run bashio::docker.registries.add "hub.docker.com" "alice" "s3cret"
@@ -281,7 +281,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "docker.registries.delete deletes the registry by hostname" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::docker.registries.delete "hub.docker.com"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "DELETE /docker/registries/hub.docker.com" ]
@@ -292,10 +292,10 @@ setup() {
     bashio::api.supervisor() {
         printf '%s' '{"registries":{"hub.docker.com":{"username":"alice"}}}'
     }
-    bashio::docker.registries >/dev/null
+    bashio::docker.registries > /dev/null
     [ -f "${__BASHIO_CACHE_DIR}/docker.registries.cache" ]
 
-    bashio::api.supervisor() { printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call2"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call2"; }
     bashio::docker.registries.delete "hub.docker.com"
     [ -d "${__BASHIO_CACHE_DIR}" ]
     [ -z "$(ls -A "${__BASHIO_CACHE_DIR}")" ]
@@ -303,7 +303,7 @@ setup() {
 
 @test "docker.registries.delete propagates an API failure" {
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/call"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/call"
         return 1
     }
     run bashio::docker.registries.delete "hub.docker.com"

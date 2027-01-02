@@ -23,14 +23,14 @@ bashio::net.wait_for() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    if timeout -t 1337 true >/dev/null 2>&1; then
+    if timeout -t 1337 true > /dev/null 2>&1; then
         timeout_argument="-t"
     fi
 
     timeout ${timeout_argument} "${timeout}" \
         bash -c \
         "until echo > /dev/tcp/${host}/${port} ; do sleep 0.5; done" \
-        >/dev/null 2>&1 || true
+        > /dev/null 2>&1 || true
 
     return "${__BASHIO_EXIT_OK}"
 }

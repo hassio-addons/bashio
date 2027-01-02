@@ -83,10 +83,10 @@ function bashio::pwned() {
 
     # Hash the password
     password=$(
-        echo -n "${password}" |
-            sha1sum |
-            tr '[:lower:]' '[:upper:]' |
-            awk -F' ' '{ print $1 }'
+        echo -n "${password}" \
+            | sha1sum \
+            | tr '[:lower:]' '[:upper:]' \
+            | awk -F' ' '{ print $1 }'
     )
 
     # Check with have I Been Pwned, only send the first 5 chars of the hash

@@ -54,8 +54,8 @@ function bashio::os() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'os.info' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'os.info' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -150,8 +150,8 @@ function bashio::os.swap() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'os.swap' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'os.swap' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -201,8 +201,8 @@ function bashio::os.swap.options() {
     # the function name, never the payload itself.
     bashio::log.trace "${FUNCNAME[0]}"
 
-    bashio::api.supervisor POST /os/config/swap "${options}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /os/config/swap "${options}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -224,8 +224,8 @@ function bashio::os.datadisk.list() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'os.datadisk.list' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'os.datadisk.list' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -275,8 +275,8 @@ function bashio::os.datadisk.move() {
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
     payload=$(bashio::var.json device "${device}")
-    bashio::api.supervisor POST /os/datadisk/move "${payload}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /os/datadisk/move "${payload}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -302,8 +302,8 @@ function bashio::os.boot_slot() {
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
     payload=$(bashio::var.json boot_slot "${slot}")
-    bashio::api.supervisor POST /os/boot-slot "${payload}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /os/boot-slot "${payload}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -325,8 +325,8 @@ function bashio::os.boards.green() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'os.boards.green' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'os.boards.green' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -377,8 +377,8 @@ function bashio::os.boards.green.options() {
     # the function name, never the payload itself.
     bashio::log.trace "${FUNCNAME[0]}"
 
-    bashio::api.supervisor POST /os/boards/green "${options}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /os/boards/green "${options}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -400,8 +400,8 @@ function bashio::os.boards.yellow() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'os.boards.yellow' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'os.boards.yellow' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -451,7 +451,7 @@ function bashio::os.boards.yellow.options() {
     # the function name, never the payload itself.
     bashio::log.trace "${FUNCNAME[0]}"
 
-    bashio::api.supervisor POST /os/boards/yellow "${options}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /os/boards/yellow "${options}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }

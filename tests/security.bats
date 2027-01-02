@@ -19,7 +19,7 @@ setup() {
 
 @test "security fetches the info endpoint and returns the raw body" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"pwned":true,"force_security":false}'
     }
     run bashio::security
@@ -45,7 +45,7 @@ setup() {
 
 @test "security serves a previously cached value without calling the API" {
     bashio::cache.set 'security.info.cached' 'cached-value'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::security 'security.info.cached'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-value" ]
@@ -57,7 +57,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "security.options posts the given JSON to the options endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::security.options '{"force_security":true}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /security/options {"force_security":true}' ]
@@ -102,25 +102,25 @@ setup() {
 }
 
 @test "security.pwned with a value posts it to the options endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::security.pwned true
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /security/options {"pwned":true}' ]
 }
 
 @test "security.pwned normalizes the value and cannot inject extra options" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     # A crafted value must not break out into additional options keys; anything
     # that is not strictly true is treated as false.
     run bashio::security.pwned 'true,"force_security":true'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/body")" = '{"pwned":false}' ]
-    run jq -e 'has("force_security")' <"${BATS_TEST_TMPDIR}/body"
+    run jq -e 'has("force_security")' < "${BATS_TEST_TMPDIR}/body"
     [ "${status}" -ne 0 ]
 }
 
 @test "security.pwned normalizes literal true to a boolean true payload" {
-    bashio::api.supervisor() { printf '%s' "$3" >"${BATS_TEST_TMPDIR}/body"; }
+    bashio::api.supervisor() { printf '%s' "$3" > "${BATS_TEST_TMPDIR}/body"; }
     run bashio::security.pwned 'true'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/body")" = '{"pwned":true}' ]
@@ -162,14 +162,14 @@ setup() {
 }
 
 @test "security.force_security with a value posts it to the options endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::security.force_security false
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /security/options {"force_security":false}' ]
 }
 
 @test "security.force_security normalizes the value and cannot inject extra options" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::security.force_security 'true,"pwned":true'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /security/options {"force_security":false}' ]

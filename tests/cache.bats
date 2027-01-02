@@ -59,7 +59,7 @@ setup() {
     # when a new value is written into it.
     umask 022
     mkdir -p "${__BASHIO_CACHE_DIR}"
-    : >"${__BASHIO_CACHE_DIR}/key.cache"
+    : > "${__BASHIO_CACHE_DIR}/key.cache"
     chmod 0644 "${__BASHIO_CACHE_DIR}/key.cache"
     bashio::cache.set "key" "value"
     [ "$(stat -c '%a' "${__BASHIO_CACHE_DIR}/key.cache")" = "600" ]
@@ -95,7 +95,7 @@ setup() {
 
 @test "cache.flush rejects an invalid key without deleting outside the cache dir" {
     # Sentinel outside the cache dir that a traversal key would target.
-    : >"${BATS_TEST_TMPDIR}/escaped.cache"
+    : > "${BATS_TEST_TMPDIR}/escaped.cache"
     run bashio::cache.flush "../escaped"
     [ "${status}" -ne 0 ]
     # The arbitrary path must be untouched.
@@ -157,7 +157,7 @@ setup() {
 @test "cache.flush_all works when globs match '.' and '..'" {
     # Bash older than 5.2 (or 5.2+ with globskipdots disabled) expands '.*' to
     # '.' and '..', which rm refuses to remove. The flush must not trip on it.
-    shopt -u globskipdots 2>/dev/null || true
+    shopt -u globskipdots 2> /dev/null || true
     bashio::cache.set "key" "value"
     bashio::cache.set ".hidden" "value"
 

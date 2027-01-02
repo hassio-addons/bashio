@@ -20,7 +20,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "jobs.reset posts to the reset endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::jobs.reset
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /jobs/reset" ]
@@ -38,7 +38,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "jobs.options posts the given JSON to the options endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::jobs.options '{"ignore_conditions":["healthy"]}'
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /jobs/options {"ignore_conditions":["healthy"]}' ]
@@ -77,7 +77,7 @@ setup() {
 
 @test "jobs without a uuid lists all job uuids" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"jobs":[{"uuid":"111"},{"uuid":"222"}]}'
     }
     run bashio::jobs
@@ -89,7 +89,7 @@ setup() {
 
 @test "jobs with a uuid fetches that job from the jobs endpoint" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"uuid":"111","name":"backup_manager_full_backup"}'
     }
     run bashio::jobs "111" false '.name'
@@ -100,8 +100,8 @@ setup() {
 
 @test "jobs returns a cached result without calling the API" {
     mkdir -p "${__BASHIO_CACHE_DIR}"
-    printf '%s' "cached-value" >"${__BASHIO_CACHE_DIR}/some.key.cache"
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    printf '%s' "cached-value" > "${__BASHIO_CACHE_DIR}/some.key.cache"
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::jobs "111" "some.key" '.name'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-value" ]
@@ -151,7 +151,7 @@ setup() {
 
 @test "job.name returns the job name and caches it" {
     bashio::api.supervisor() {
-        echo "$2" >"${BATS_TEST_TMPDIR}/resource"
+        echo "$2" > "${BATS_TEST_TMPDIR}/resource"
         printf '%s' '{"name":"backup_manager_full_backup"}'
     }
     run bashio::job.name "111"
@@ -286,7 +286,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "job.delete deletes the job by uuid" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::job.delete "111"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "DELETE /jobs/111" ]

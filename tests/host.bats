@@ -21,7 +21,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "host.reload posts to the reload endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::host.reload
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /host/reload" ]
@@ -34,7 +34,7 @@ setup() {
 }
 
 @test "host.shutdown posts to the shutdown endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::host.shutdown
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /host/shutdown" ]
@@ -47,7 +47,7 @@ setup() {
 }
 
 @test "host.reboot posts to the reboot endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::host.reboot
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /host/reboot" ]
@@ -60,7 +60,7 @@ setup() {
 }
 
 @test "host.logs fetches the host logs as raw output" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::host.logs
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /host/logs true" ]
@@ -78,7 +78,7 @@ setup() {
 
 @test "host fetches info from the API with the correct method and resource" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"hostname":"homeassistant"}'
     }
     run bashio::host
@@ -98,7 +98,7 @@ setup() {
 
 @test "host returns a cached value without calling the API" {
     bashio::cache.set 'my.key' 'cached-value'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::host 'my.key'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-value" ]
@@ -107,7 +107,7 @@ setup() {
 
 @test "host reuses cached host.info instead of refetching" {
     bashio::cache.set 'host.info' '{"hostname":"cached-host"}'
-    bashio::api.supervisor() { echo "called" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "called" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::host 'host.info.hostname' '.hostname'
     [ "${status}" -eq 0 ]
     [ "${output}" = "cached-host" ]
@@ -118,7 +118,7 @@ setup() {
     bashio::api.supervisor() {
         printf '%s' '{"hostname":"homeassistant"}'
     }
-    bashio::host 'host.info.hostname' '.hostname' >/dev/null
+    bashio::host 'host.info.hostname' '.hostname' > /dev/null
     run bashio::cache.get 'host.info.hostname'
     [ "${status}" -eq 0 ]
     [ "${output}" = "homeassistant" ]
@@ -136,7 +136,7 @@ setup() {
 
 @test "host.services calls GET /host/services" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"services":[{"name":"sshd.service","state":"active"}]}'
     }
     run bashio::host.services
@@ -186,7 +186,7 @@ setup() {
 
 @test "host.disk_usage calls GET /host/disks/default/usage" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"total":100,"used":40,"free":60}'
     }
     run bashio::host.disk_usage
@@ -240,7 +240,7 @@ setup() {
 }
 
 @test "host.hostname sets the hostname as JSON options" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::host.hostname "example"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /host/options {"hostname":"example"}' ]

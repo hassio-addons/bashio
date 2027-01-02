@@ -15,12 +15,12 @@ PASSWORD="SuperSecretValue"
 
 setup() {
     BASHIO_TEST_LOG="${BATS_TEST_TMPDIR}/log"
-    : >"${BASHIO_TEST_LOG}"
-    bashio::log.trace() { printf '%s\n' "$*" >>"${BASHIO_TEST_LOG}"; }
-    bashio::log.debug() { printf '%s\n' "$*" >>"${BASHIO_TEST_LOG}"; }
-    bashio::log.info() { printf '%s\n' "$*" >>"${BASHIO_TEST_LOG}"; }
-    bashio::log.warning() { printf '%s\n' "$*" >>"${BASHIO_TEST_LOG}"; }
-    bashio::log.error() { printf '%s\n' "$*" >>"${BASHIO_TEST_LOG}"; }
+    : > "${BASHIO_TEST_LOG}"
+    bashio::log.trace() { printf '%s\n' "$*" >> "${BASHIO_TEST_LOG}"; }
+    bashio::log.debug() { printf '%s\n' "$*" >> "${BASHIO_TEST_LOG}"; }
+    bashio::log.info() { printf '%s\n' "$*" >> "${BASHIO_TEST_LOG}"; }
+    bashio::log.warning() { printf '%s\n' "$*" >> "${BASHIO_TEST_LOG}"; }
+    bashio::log.error() { printf '%s\n' "$*" >> "${BASHIO_TEST_LOG}"; }
 
     CALL_FILE="${BATS_TEST_TMPDIR}/call"
 }
@@ -30,7 +30,7 @@ setup() {
 # ---------------------------------------------------------------------------
 
 @test "auth posts the credentials to /auth as JSON" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${CALL_FILE}"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${CALL_FILE}"; }
     run bashio::auth "alice" "${PASSWORD}"
     [ "${status}" -eq 0 ]
     [ "$(cat "${CALL_FILE}")" = 'POST /auth {"username":"alice","password":"SuperSecretValue"}' ]
@@ -51,7 +51,7 @@ setup() {
 
 @test "auth never logs the plaintext password" {
     bashio::api.supervisor() { return 0; }
-    bashio::auth "alice" "${PASSWORD}" >/dev/null
+    bashio::auth "alice" "${PASSWORD}" > /dev/null
     run cat "${BASHIO_TEST_LOG}"
     [[ "${output}" != *"${PASSWORD}"* ]]
 }
@@ -62,7 +62,7 @@ setup() {
 
 @test "auth.list calls GET /auth/list and returns the users" {
     bashio::api.supervisor() {
-        printf '%s' "$*" >"${CALL_FILE}"
+        printf '%s' "$*" > "${CALL_FILE}"
         printf '%s' '[{"username":"alice"},{"username":"bob"}]'
     }
     run bashio::auth.list
@@ -82,7 +82,7 @@ setup() {
 # ---------------------------------------------------------------------------
 
 @test "auth.reset posts the credentials to /auth/reset as JSON" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${CALL_FILE}"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${CALL_FILE}"; }
     run bashio::auth.reset "alice" "${PASSWORD}"
     [ "${status}" -eq 0 ]
     [ "$(cat "${CALL_FILE}")" = 'POST /auth/reset {"username":"alice","password":"SuperSecretValue"}' ]
@@ -96,7 +96,7 @@ setup() {
 
 @test "auth.reset never logs the plaintext password" {
     bashio::api.supervisor() { return 0; }
-    bashio::auth.reset "alice" "${PASSWORD}" >/dev/null
+    bashio::auth.reset "alice" "${PASSWORD}" > /dev/null
     run cat "${BASHIO_TEST_LOG}"
     [[ "${output}" != *"${PASSWORD}"* ]]
 }
@@ -106,7 +106,7 @@ setup() {
 # ---------------------------------------------------------------------------
 
 @test "auth.cache.reset calls DELETE /auth/cache" {
-    bashio::api.supervisor() { printf '%s' "$*" >"${CALL_FILE}"; }
+    bashio::api.supervisor() { printf '%s' "$*" > "${CALL_FILE}"; }
     run bashio::auth.cache.reset
     [ "${status}" -eq 0 ]
     [ "$(cat "${CALL_FILE}")" = "DELETE /auth/cache" ]

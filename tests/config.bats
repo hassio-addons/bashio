@@ -22,8 +22,8 @@ setup() {
     # the redirection that bats' `run` installs. Capture the fatal and warning
     # messages to a file so tests can assert on the guidance text regardless of
     # where LOG_FD points.
-    bashio::log.fatal() { printf '%s\n' "$*" >>"${BATS_TEST_TMPDIR}/log"; }
-    bashio::log.warning() { printf '%s\n' "$*" >>"${BATS_TEST_TMPDIR}/log"; }
+    bashio::log.fatal() { printf '%s\n' "$*" >> "${BATS_TEST_TMPDIR}/log"; }
+    bashio::log.warning() { printf '%s\n' "$*" >> "${BATS_TEST_TMPDIR}/log"; }
 
     bashio::app.config() {
         printf '%s' '{
@@ -117,7 +117,7 @@ setup() {
     # A caller may legitimately use a variable named 'options'; bashio::config
     # must not clobber it.
     options="caller-value"
-    bashio::config "username" >/dev/null
+    bashio::config "username" > /dev/null
     [ "${options}" = "caller-value" ]
 }
 
@@ -237,7 +237,7 @@ setup() {
 
 @test "config.is_safe_password succeeds when the password is safe" {
     bashio::pwned.is_safe_password() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/pwned"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/pwned"
         return 0
     }
     run bashio::config.is_safe_password "username"
@@ -438,7 +438,7 @@ setup() {
 @test "config.require.safe_password succeeds for a set and safe password" {
     bashio::app.config() { printf '%s' '{"password":"secret"}'; }
     bashio::pwned.is_safe_password() {
-        printf '%s' "$*" >"${BATS_TEST_TMPDIR}/pwned"
+        printf '%s' "$*" > "${BATS_TEST_TMPDIR}/pwned"
         return 0
     }
     run bashio::config.require.safe_password
@@ -451,7 +451,7 @@ setup() {
     # The pwned check must never run when the password is missing; record a
     # marker file (which survives the subshell) if it ever does.
     bashio::pwned.is_safe_password() {
-        : >"${BATS_TEST_TMPDIR}/pwned-called"
+        : > "${BATS_TEST_TMPDIR}/pwned-called"
         return 0
     }
     run bashio::config.require.safe_password
@@ -485,7 +485,7 @@ setup() {
     # When no password is set, it falls through to suggest.password (which
     # warns) and must not consult the pwned database.
     bashio::pwned.is_safe_password() {
-        : >"${BATS_TEST_TMPDIR}/pwned-called"
+        : > "${BATS_TEST_TMPDIR}/pwned-called"
         return 0
     }
     run bashio::config.suggest.safe_password
@@ -514,7 +514,7 @@ setup() {
     # because the stub runs in run's subshell, where a shell variable would not
     # propagate back to this test.
     bashio::fs.file_exists() {
-        : >"${BATS_TEST_TMPDIR}/fs-probed"
+        : > "${BATS_TEST_TMPDIR}/fs-probed"
         return 0
     }
     run bashio::config.require.ssl
@@ -588,7 +588,7 @@ setup() {
         printf '%s' '{"tls":true,"crt":"my.crt","ky":"my.key"}'
     }
     bashio::fs.file_exists() {
-        printf '%s\n' "${1}" >>"${BATS_TEST_TMPDIR}/probed"
+        printf '%s\n' "${1}" >> "${BATS_TEST_TMPDIR}/probed"
         return 0
     }
     run bashio::config.require.ssl "tls" "crt" "ky"

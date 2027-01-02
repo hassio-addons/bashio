@@ -38,7 +38,7 @@ source "${BATS_TEST_DIRNAME}/test_helper.bash"
 
 @test "try forwards arguments to the command" {
     local marker="${BATS_TEST_TMPDIR}/arg"
-    record() { printf '%s' "$2" >"${marker}"; }
+    record() { printf '%s' "$2" > "${marker}"; }
     bashio::try record first second
     [ "$(cat "${marker}")" = "second" ]
     bashio::try.succeeded
@@ -48,7 +48,7 @@ source "${BATS_TEST_DIRNAME}/test_helper.bash"
     local marker="${BATS_TEST_TMPDIR}/after"
     failing() {
         false
-        : >"${marker}"
+        : > "${marker}"
     }
     bashio::try failing
     # The command failed, so try.failed must report it...

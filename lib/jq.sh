@@ -25,7 +25,7 @@ function bashio::jq() {
     if [[ -f "${data}" ]]; then
         jq --raw-output -c -M "${arguments[@]}" "$filter" "${data}"
     else
-        jq --raw-output -c -M "${arguments[@]}" "$filter" <<<"${data}"
+        jq --raw-output -c -M "${arguments[@]}" "$filter" <<< "${data}"
     fi
 }
 
@@ -43,8 +43,8 @@ function bashio::jq.exists() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    if ! value=$(bashio::jq "${data}" "${filter}") ||
-        bashio::var.equals "${value}" "null"; then
+    if ! value=$(bashio::jq "${data}" "${filter}") \
+        || bashio::var.equals "${value}" "null"; then
         return "${__BASHIO_EXIT_NOK}"
     fi
 
@@ -66,8 +66,8 @@ function bashio::jq.has_value() {
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
     if ! value=$(bashio::jq "${data}" \
-        "${filter} | if (. == {} or . == []) then empty else . end // empty") ||
-        ! bashio::var.has_value "${value}"; then
+        "${filter} | if (. == {} or . == []) then empty else . end // empty") \
+        || ! bashio::var.has_value "${value}"; then
         return "${__BASHIO_EXIT_NOK}"
     fi
 
@@ -91,8 +91,8 @@ function bashio::jq.is() {
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
     if ! value=$(bashio::jq "${data}" \
-        "${filter} | if type==\"${type}\" then true else false end") ||
-        [[ "${value}" != "true" ]]; then
+        "${filter} | if type==\"${type}\" then true else false end") \
+        || [[ "${value}" != "true" ]]; then
         return "${__BASHIO_EXIT_NOK}"
     fi
 

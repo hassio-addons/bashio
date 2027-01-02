@@ -26,7 +26,7 @@
       ],
       "settings": {
         "editor.formatOnSave": true,
-        "shellformat.flag": "-i 4 -ci"
+        "shellformat.flag": "-i 4 -ci -bn -sr"
       }
     }
   },

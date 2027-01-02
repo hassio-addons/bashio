@@ -38,8 +38,8 @@ function bashio::repositories() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    if ! bashio::var.false "${cache_key}" &&
-        bashio::cache.exists "${cache_key}"; then
+    if ! bashio::var.false "${cache_key}" \
+        && bashio::cache.exists "${cache_key}"; then
         bashio::cache.get "${cache_key}"
         return "${__BASHIO_EXIT_OK}"
     fi
@@ -159,8 +159,8 @@ function bashio::repository.delete() {
     local slug=${1}
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
-    bashio::api.supervisor "DELETE" "/store/repositories/${slug}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor "DELETE" "/store/repositories/${slug}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -174,7 +174,7 @@ function bashio::repository.repair() {
     local slug=${1}
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
-    bashio::api.supervisor "POST" "/store/repositories/${slug}/repair" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor "POST" "/store/repositories/${slug}/repair" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }

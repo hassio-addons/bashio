@@ -18,14 +18,14 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "multicast.update without a version posts to the update endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::multicast.update
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /multicast/update" ]
 }
 
 @test "multicast.update with a version forwards it as a JSON object" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::multicast.update "1.2.3"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /multicast/update {"version":"1.2.3"}' ]
@@ -43,7 +43,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "multicast.restart calls the restart endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::multicast.restart
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /multicast/restart" ]
@@ -61,7 +61,7 @@ setup() {
 # ------------------------------------------------------------------------------
 
 @test "multicast.logs requests the logs endpoint in raw mode" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::multicast.logs
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /multicast/logs true" ]
@@ -73,7 +73,7 @@ setup() {
 
 @test "multicast fetches info from the API and returns the raw object" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"version":"1.0","version_latest":"2.0"}'
     }
     run bashio::multicast
@@ -168,7 +168,7 @@ setup() {
 
 @test "multicast.stats fetches stats from the API and returns the raw object" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"cpu_percent":1.5,"memory_usage":1024}'
     }
     run bashio::multicast.stats

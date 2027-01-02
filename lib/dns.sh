@@ -58,8 +58,8 @@ function bashio::dns.options() {
     # the function name, never the payload itself.
     bashio::log.trace "${FUNCNAME[0]}"
 
-    bashio::api.supervisor POST /dns/options "${options}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /dns/options "${options}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -89,8 +89,8 @@ function bashio::dns() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'dns.info' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'dns.info' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -193,8 +193,8 @@ function bashio::dns.stats() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'dns.stats' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'dns.stats' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi

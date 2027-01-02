@@ -25,8 +25,8 @@ function bashio::ingress.panels() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'ingress.panels' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'ingress.panels' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -68,8 +68,8 @@ function bashio::ingress.panels() {
 # ------------------------------------------------------------------------------
 function bashio::ingress.session() {
     bashio::log.trace "${FUNCNAME[0]}"
-    bashio::api.supervisor POST /ingress/session '{}' '.session' ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /ingress/session '{}' '.session' \
+        || return "${__BASHIO_EXIT_NOK}"
 }
 
 # ------------------------------------------------------------------------------
@@ -87,8 +87,8 @@ function bashio::ingress.validate_session() {
     bashio::log.trace "${FUNCNAME[0]}"
 
     payload=$(bashio::var.json session "${session}")
-    bashio::api.supervisor POST /ingress/validate_session "${payload}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /ingress/validate_session "${payload}" \
+        || return "${__BASHIO_EXIT_NOK}"
 
     return "${__BASHIO_EXIT_OK}"
 }

@@ -40,8 +40,8 @@ sudo apt-get install --yes --no-install-recommends jq
 echo "Installing shellcheck ${SHELLCHECK_VERSION}..."
 tmp="$(mktemp --directory)"
 curl --fail --silent --show-error --location \
-    "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.${shellcheck_arch}.tar.xz" |
-    tar --extract --xz --directory "${tmp}"
+    "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.${shellcheck_arch}.tar.xz" \
+    | tar --extract --xz --directory "${tmp}"
 sudo install "${tmp}/shellcheck-v${SHELLCHECK_VERSION}/shellcheck" /usr/local/bin/shellcheck
 rm --recursive --force "${tmp}"
 
@@ -54,8 +54,8 @@ sudo chmod +x /usr/local/bin/shfmt
 echo "Installing bats ${BATS_VERSION}..."
 tmp="$(mktemp --directory)"
 curl --fail --silent --show-error --location \
-    "https://github.com/bats-core/bats-core/archive/refs/tags/v${BATS_VERSION}.tar.gz" |
-    tar --extract --gzip --directory "${tmp}"
+    "https://github.com/bats-core/bats-core/archive/refs/tags/v${BATS_VERSION}.tar.gz" \
+    | tar --extract --gzip --directory "${tmp}"
 sudo "${tmp}/bats-core-${BATS_VERSION}/install.sh" /usr/local
 rm --recursive --force "${tmp}"
 

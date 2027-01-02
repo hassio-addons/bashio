@@ -25,8 +25,8 @@ function bashio::security() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'security.info' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'security.info' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -74,8 +74,8 @@ function bashio::security.options() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    bashio::api.supervisor POST /security/options "${options}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /security/options "${options}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -98,8 +98,8 @@ function bashio::security.pwned() {
         else
             pwned=$(bashio::var.json pwned "^false")
         fi
-        bashio::api.supervisor POST /security/options "${pwned}" ||
-            return "${__BASHIO_EXIT_NOK}"
+        bashio::api.supervisor POST /security/options "${pwned}" \
+            || return "${__BASHIO_EXIT_NOK}"
         bashio::cache.flush_all
     else
         bashio::security 'security.info.pwned' '.pwned // false'
@@ -125,8 +125,8 @@ function bashio::security.force_security() {
         else
             force=$(bashio::var.json force_security "^false")
         fi
-        bashio::api.supervisor POST /security/options "${force}" ||
-            return "${__BASHIO_EXIT_NOK}"
+        bashio::api.supervisor POST /security/options "${force}" \
+            || return "${__BASHIO_EXIT_NOK}"
         bashio::cache.flush_all
     else
         bashio::security 'security.info.force_security' '.force_security // false'

@@ -34,8 +34,8 @@ function bashio::auth() {
         username "${username}" \
         password "${password}")
 
-    bashio::api.supervisor POST /auth "${payload}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /auth "${payload}" \
+        || return "${__BASHIO_EXIT_NOK}"
 
     return "${__BASHIO_EXIT_OK}"
 }
@@ -70,8 +70,8 @@ function bashio::auth.reset() {
         username "${username}" \
         password "${password}")
 
-    bashio::api.supervisor POST /auth/reset "${payload}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /auth/reset "${payload}" \
+        || return "${__BASHIO_EXIT_NOK}"
 
     return "${__BASHIO_EXIT_OK}"
 }

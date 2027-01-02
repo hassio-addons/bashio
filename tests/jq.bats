@@ -73,7 +73,7 @@ source "${BATS_TEST_DIRNAME}/test_helper.bash"
 @test "jq forwards extra arguments (--arg) and binds the value literally" {
     run bashio::jq '{}' '.name = $value' --arg value 'a"b'
     [ "${status}" -eq 0 ]
-    [ "$(jq -r '.name' <<<"${output}")" = 'a"b' ]
+    [ "$(jq -r '.name' <<< "${output}")" = 'a"b' ]
 }
 
 @test "jq.is_boolean detects a boolean and rejects other types" {

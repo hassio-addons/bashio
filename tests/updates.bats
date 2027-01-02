@@ -21,7 +21,7 @@ UPDATES_JSON='{"available_updates":[{"update_type":"core","version_latest":"2"}]
 
 @test "updates calls GET /available_updates" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' "${UPDATES_JSON}"
     }
     run bashio::updates
@@ -39,13 +39,13 @@ UPDATES_JSON='{"available_updates":[{"update_type":"core","version_latest":"2"}]
 
 @test "updates returns cached data on a second call without hitting the API" {
     local call_file="${BATS_TEST_TMPDIR}/calls"
-    printf '0' >"${call_file}"
+    printf '0' > "${call_file}"
     bashio::api.supervisor() {
-        printf '%d' $(($(cat "${call_file}") + 1)) >"${call_file}"
+        printf '%d' $(($(cat "${call_file}") + 1)) > "${call_file}"
         printf '%s' "${UPDATES_JSON}"
     }
-    bashio::updates >/dev/null
-    bashio::updates >/dev/null
+    bashio::updates > /dev/null
+    bashio::updates > /dev/null
     [ "$(cat "${call_file}")" -eq 1 ]
 }
 
@@ -78,7 +78,7 @@ UPDATES_JSON='{"available_updates":[{"update_type":"core","version_latest":"2"}]
 # ------------------------------------------------------------------------------
 
 @test "updates.refresh posts to the refresh endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::updates.refresh
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /refresh_updates" ]
@@ -105,7 +105,7 @@ UPDATES_JSON='{"available_updates":[{"update_type":"core","version_latest":"2"}]
 # ------------------------------------------------------------------------------
 
 @test "updates.reload posts to the reload endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::updates.reload
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /reload_updates" ]

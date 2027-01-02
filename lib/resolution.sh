@@ -25,8 +25,8 @@ function bashio::resolution() {
     if bashio::cache.exists "${cache_key}"; then
         # The base key holds the unfiltered blob, so only serve it from the
         # cache when no filter is requested; a filtered call must recompute.
-        if [[ "${cache_key}" != 'resolution.info' ]] ||
-            ! bashio::var.has_value "${filter}"; then
+        if [[ "${cache_key}" != 'resolution.info' ]] \
+            || ! bashio::var.has_value "${filter}"; then
             bashio::cache.get "${cache_key}"
             return "${__BASHIO_EXIT_OK}"
         fi
@@ -114,8 +114,8 @@ function bashio::resolution.suggestion.apply() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    bashio::api.supervisor POST "/resolution/suggestion/${suggestion}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST "/resolution/suggestion/${suggestion}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -130,8 +130,8 @@ function bashio::resolution.suggestion.dismiss() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    bashio::api.supervisor DELETE "/resolution/suggestion/${suggestion}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor DELETE "/resolution/suggestion/${suggestion}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -146,8 +146,8 @@ function bashio::resolution.issue.dismiss() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    bashio::api.supervisor DELETE "/resolution/issue/${issue}" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor DELETE "/resolution/issue/${issue}" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -162,8 +162,8 @@ function bashio::resolution.check() {
 
     bashio::log.trace "${FUNCNAME[0]}" "$@"
 
-    bashio::api.supervisor POST "/resolution/check/${check}/run" ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST "/resolution/check/${check}/run" \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }
 
@@ -173,7 +173,7 @@ function bashio::resolution.check() {
 function bashio::resolution.healthcheck() {
     bashio::log.trace "${FUNCNAME[0]}"
 
-    bashio::api.supervisor POST /resolution/healthcheck ||
-        return "${__BASHIO_EXIT_NOK}"
+    bashio::api.supervisor POST /resolution/healthcheck \
+        || return "${__BASHIO_EXIT_NOK}"
     bashio::cache.flush_all
 }

@@ -28,7 +28,7 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.ping calls the ping endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.ping
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /supervisor/ping" ]
@@ -46,14 +46,14 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.update posts the version as JSON options when given" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.update "2024.1.0"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/update {"version":"2024.1.0"}' ]
 }
 
 @test "supervisor.update posts without a body when no version is given" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.update
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /supervisor/update" ]
@@ -78,7 +78,7 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.reload calls the reload endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.reload
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /supervisor/reload" ]
@@ -96,7 +96,7 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.restart calls the restart endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.restart
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /supervisor/restart" ]
@@ -114,7 +114,7 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.repair calls the repair endpoint" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.repair
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "POST /supervisor/repair" ]
@@ -132,14 +132,14 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.logs fetches the logs in raw mode" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.logs
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /supervisor/logs true" ]
 }
 
 @test "supervisor.logs_latest fetches the latest logs" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.logs_latest
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = "GET /supervisor/logs/latest true" ]
@@ -158,7 +158,7 @@ setup() {
 
 @test "supervisor fetches info from the API with the expected endpoint" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"version":"2024.1.0"}'
     }
     run bashio::supervisor
@@ -183,7 +183,7 @@ setup() {
 @test "supervisor serves a cached result without calling the API" {
     bashio::cache.set 'supervisor.info' '{"version":"cached"}'
     bashio::api.supervisor() {
-        echo "called" >"${BATS_TEST_TMPDIR}/call"
+        echo "called" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"version":"fresh"}'
     }
     run bashio::supervisor
@@ -265,7 +265,7 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.channel sends the channel as a JSON options object" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.channel "beta"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"channel":"beta"}' ]
@@ -297,7 +297,7 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.timezone sets the timezone as JSON options" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.timezone "Europe/Amsterdam"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"timezone":"Europe/Amsterdam"}' ]
@@ -322,7 +322,7 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.country sets the country as JSON options" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.country "NL"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"country":"NL"}' ]
@@ -347,7 +347,7 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.logging sets the logging level as JSON options" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.logging "debug"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"logging":"debug"}' ]
@@ -372,14 +372,14 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.debug enables debug as a raw-boolean JSON option" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.debug "true"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"debug":true}' ]
 }
 
 @test "supervisor.debug disables debug for any non-true value" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.debug "false"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"debug":false}' ]
@@ -411,14 +411,14 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.debug_block enables debug block as a raw-boolean JSON option" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.debug_block "true"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"debug_block":true}' ]
 }
 
 @test "supervisor.debug_block disables debug block for any non-true value" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.debug_block "false"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"debug_block":false}' ]
@@ -450,14 +450,14 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.diagnostics enables diagnostics as JSON options" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.diagnostics "true"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"diagnostics":true}' ]
 }
 
 @test "supervisor.diagnostics disables diagnostics for any non-true value" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.diagnostics "false"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"diagnostics":false}' ]
@@ -482,14 +482,14 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.auto_update enables auto update as a raw-boolean JSON option" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.auto_update "true"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"auto_update":true}' ]
 }
 
 @test "supervisor.auto_update disables auto update for any non-true value" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.auto_update "false"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"auto_update":false}' ]
@@ -517,14 +517,14 @@ setup() {
 # ==============================================================================
 
 @test "supervisor.detect_blocking_io sets the value as a JSON string option" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.detect_blocking_io "on"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"detect_blocking_io":"on"}' ]
 }
 
 @test "supervisor.detect_blocking_io accepts the on-at-startup value" {
-    bashio::api.supervisor() { echo "$*" >"${BATS_TEST_TMPDIR}/call"; }
+    bashio::api.supervisor() { echo "$*" > "${BATS_TEST_TMPDIR}/call"; }
     run bashio::supervisor.detect_blocking_io "on-at-startup"
     [ "${status}" -eq 0 ]
     [ "$(cat "${BATS_TEST_TMPDIR}/call")" = 'POST /supervisor/options {"detect_blocking_io":"on-at-startup"}' ]
@@ -587,7 +587,7 @@ setup() {
 
 @test "supervisor.stats fetches stats from the API with the expected endpoint" {
     bashio::api.supervisor() {
-        echo "$*" >"${BATS_TEST_TMPDIR}/call"
+        echo "$*" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"cpu_percent":1.5}'
     }
     run bashio::supervisor.stats
@@ -612,7 +612,7 @@ setup() {
 @test "supervisor.stats serves a cached result without calling the API" {
     bashio::cache.set 'supervisor.stats' '{"cpu_percent":9.9}'
     bashio::api.supervisor() {
-        echo "called" >"${BATS_TEST_TMPDIR}/call"
+        echo "called" > "${BATS_TEST_TMPDIR}/call"
         printf '%s' '{"cpu_percent":0}'
     }
     run bashio::supervisor.stats
