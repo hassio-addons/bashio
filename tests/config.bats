@@ -2,7 +2,7 @@
 # ==============================================================================
 # Tests for lib/config.sh.
 #
-# `bashio::config` reads the add-on options through `bashio::app.config`
+# `bashio::config` reads the app options through `bashio::app.config`
 # (which normally calls the Supervisor API). That boundary is stubbed here with
 # a fixed options document, so the real jq-based parsing logic is exercised.
 #

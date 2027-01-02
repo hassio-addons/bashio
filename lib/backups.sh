@@ -265,7 +265,7 @@ function bashio::backup.supervisor_version() {
 }
 
 # ------------------------------------------------------------------------------
-# Returns the addons of a backup.
+# Returns the apps of a backup.
 #
 # Arguments:
 #   $1 Backup slug

@@ -179,10 +179,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-[base-alpine-python]: https://github.com/hassio-addons/addon-base-python
-[base-alpine]: https://github.com/hassio-addons/addon-base
-[base-debian]: https://github.com/hassio-addons/addon-debian-base
-[base-ubuntu]: https://github.com/hassio-addons/addon-ubuntu-base
+[base-alpine-python]: https://github.com/hassio-addons/app-base-python
+[base-alpine]: https://github.com/hassio-addons/app-base
+[base-debian]: https://github.com/hassio-addons/app-debian-base
+[base-ubuntu]: https://github.com/hassio-addons/app-ubuntu-base
 [codecov-shield]: https://codecov.io/gh/hassio-addons/bashio/branch/main/graph/badge.svg
 [codecov]: https://codecov.io/gh/hassio-addons/bashio
 [commits-shield]: https://img.shields.io/github/commit-activity/y/hassio-addons/bashio.svg

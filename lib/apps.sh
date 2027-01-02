@@ -152,7 +152,7 @@ function bashio::app.changelog() {
 }
 
 # ------------------------------------------------------------------------------
-# Returns a JSON object with information about addons.
+# Returns a JSON object with information about apps.
 #
 # Arguments:
 #   $1 App slug (optional)
@@ -198,7 +198,7 @@ function bashio::apps() {
         else
             info=$(bashio::api.supervisor GET "/store/addons" false)
             if [ "$?" -ne "${__BASHIO_EXIT_OK}" ]; then
-                bashio::log.error "Failed to get addons info from Supervisor API"
+                bashio::log.error "Failed to get apps info from Supervisor API"
                 return "${__BASHIO_EXIT_NOK}"
             fi
             bashio::cache.set "store.addons.info" "${info}"
@@ -223,7 +223,7 @@ function bashio::apps() {
 
             info=$(bashio::api.supervisor GET "${info_source}" false)
             if [ "$?" -ne "${__BASHIO_EXIT_OK}" ]; then
-                bashio::log.error "Failed to get addon info from Supervisor API"
+                bashio::log.error "Failed to get app info from Supervisor API"
                 return "${__BASHIO_EXIT_NOK}"
             fi
             bashio::cache.set "addons.${slug}.info" "${info}"
@@ -637,7 +637,7 @@ function bashio::app.option() {
 }
 
 # ------------------------------------------------------------------------------
-# Returns a JSON object with app specific config for the addon itself.
+# Returns a JSON object with app specific config for the app itself.
 #
 # This can be only used by self.
 # ------------------------------------------------------------------------------
@@ -654,7 +654,7 @@ function bashio::app.config() {
 
     response=$(bashio::api.supervisor GET "/addons/self/options/config" false)
     if [ "$?" -ne "${__BASHIO_EXIT_OK}" ]; then
-        bashio::log.error "Failed to get addon config from Supervisor API"
+        bashio::log.error "Failed to get app config from Supervisor API"
         return "${__BASHIO_EXIT_NOK}"
     fi
 
@@ -1354,7 +1354,7 @@ function bashio::app.stats() {
     else
         info=$(bashio::api.supervisor GET "/addons/${slug}/stats" false)
         if [ "$?" -ne "${__BASHIO_EXIT_OK}" ]; then
-            bashio::log.error "Failed to get addon stats from Supervisor API"
+            bashio::log.error "Failed to get app stats from Supervisor API"
             return "${__BASHIO_EXIT_NOK}"
         fi
         bashio::cache.set "addons.${slug}.stats" "${info}"

@@ -134,10 +134,10 @@ function bashio::repository.maintainer() {
 }
 
 # ------------------------------------------------------------------------------
-# Add an addon repository to the store.
+# Add an app repository to the store.
 #
 # Arguments:
-#   $1 URL of the addon repository to add to the store.
+#   $1 URL of the app repository to add to the store.
 # ------------------------------------------------------------------------------
 function bashio::repository.add() {
     local repository=${1}
@@ -150,7 +150,7 @@ function bashio::repository.add() {
 }
 
 # ------------------------------------------------------------------------------
-# Remove an unused addon repository from the store.
+# Remove an unused app repository from the store.
 #
 # Arguments:
 #   $1 Repository slug
@@ -165,7 +165,7 @@ function bashio::repository.delete() {
 }
 
 # ------------------------------------------------------------------------------
-# Repair/reset an addon repository in the store that is missing or showing incorrect information.
+# Repair/reset an app repository in the store that is missing or showing incorrect information.
 #
 # Arguments:
 #   $1 Repository slug

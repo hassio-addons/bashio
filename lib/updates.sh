@@ -73,7 +73,7 @@ function bashio::updates.refresh() {
 }
 
 # ------------------------------------------------------------------------------
-# Reloads the add-on stores and reads the latest version information.
+# Reloads the app stores and reads the latest version information.
 # ------------------------------------------------------------------------------
 function bashio::updates.reload() {
     bashio::log.trace "${FUNCNAME[0]}"
