@@ -491,6 +491,24 @@ function bashio::app.repository() {
 }
 
 # ------------------------------------------------------------------------------
+# Returns the log format of an app: plain, timestamp, or verbose.
+#
+# Home Assistant adds the time to the log lines of the app, unless this is plain.
+# Older versions of the Supervisor don't have this, which is the same as plain.
+#
+# Arguments:
+#   $1 App slug (optional, default: self)
+# ------------------------------------------------------------------------------
+function bashio::app.log_format() {
+    local slug=${1:-'self'}
+    bashio::log.trace "${FUNCNAME[0]}" "$@"
+    bashio::apps \
+        "${slug}" \
+        "addons.${slug}.log_format" \
+        '.log_format // "plain"'
+}
+
+# ------------------------------------------------------------------------------
 # Returns the version of an app.
 #
 # Arguments:
